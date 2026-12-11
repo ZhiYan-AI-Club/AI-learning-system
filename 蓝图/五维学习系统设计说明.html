@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五维学习系统 · 设计说明</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px 16px 60px; background:#f6f8fb; color:#1f2a3a;
+    font-family:'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif; line-height:1.75; font-size:15px; }
+  .wrap { max-width:920px; margin:0 auto; background:#fff; border-radius:14px;
+    padding:26px 20px 40px; box-shadow:0 2px 14px rgba(30,50,90,.06); }
+  h1 { font-size:23px; margin:0 0 10px; color:#153a6b; }
+  .lead { color:#5c6a7e; font-size:13px; background:#f2f6fc; padding:12px 14px;
+    border-left:3px solid #3b6cb5; border-radius:0 8px 8px 0; margin:0 0 26px; }
+  h2 { font-size:18px; margin:30px 0 12px; padding-left:10px;
+    border-left:4px solid #3b6cb5; color:#153a6b; }
+  h3 { font-size:15px; margin:22px 0 8px; color:#31496b; }
+  ul, ol { padding-left:22px; margin:8px 0; }
+  li { margin:6px 0; }
+  b { color:#12365f; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th, td { border:1px solid #dce4ef; padding:9px 10px; text-align:left; }
+  th { background:#eef4fc; color:#153a6b; }
+  td:first-child { width:52px; text-align:center; font-weight:700; }
+  .fig { border:1px solid #e3e9f2; border-radius:10px; padding:10px;
+    background:#fff; overflow-x:auto; }
+  .fig svg { width:100%; height:auto; display:block; }
+  .cap { font-size:12.5px; color:#6b7890; margin:8px 2px 0; }
+  @media (max-width:600px){ .wrap{padding:20px 14px 32px} body{padding:12px 8px 40px} }
+</style></head>
+<body><div class="wrap">
+<h1>五维学习系统 · 设计说明</h1>
+<p class="lead">口述整理版｜依据目前全部口述内容汇总，仅做语句通顺化、口误修正与术语统一，未新增设计、未补全尚未提及的功能。原文中「等等其他的」「再想想有没有补充」以「待补充」保留。</p>
+
+<p class="lead">v1.1 版本说明（2026-12-11）：在口述整理版基础上，文末新增第八~十二章（训练场模块清单、数据清单、老仓库资产复用清单、技术验证清单、待拍板事项）；第一~七章原文未改动。数据相关内容以 2026-12-10 智学网实测盘点为依据。</p>
+
+<h2>一、项目定位与核心约束</h2>
+<ul>
+  <li><b>核心定位</b>：学生学习与教师教学的<b>辅助工具</b>。学生仍按学校安排正常上课、参加考试，系统不替代校内学习流程。</li>
+  <li><b>设计取向（已修正）</b>：系统最初建立在一个后来被否定的认知上——「用 AI 学习能得到及时解惑、因此会变强，于是要想尽办法在校内用上 AI，或者把手机带进学校」。现已确认，手机带入校内并不现实、可用于系统的时间也不够（大致到高二阶段，每天才有比较大块的时间可以使用手机）。关键不在于把线下环境改造成可以使用线上系统，而在于<b>结合认知科学，把线上学习系统的功能与线下学校的功能有机结合起来</b>。</li>
+  <li><b>环境约束</b>：学校内其实可以使用到一定量的电子设备，但整体的核心约束没有变化。</li>
+  <li><b>数据前提</b>：系统可以读取学校内考试网站的接口、把试卷抓取下来，也支持学生自己上传试卷。</li>
+  <li><b>当前进展</b>：五维模型的具体理论文档已经完成；很多地方的技术验证也已经完成；大部分模块已具备可实现性。</li>
+</ul>
+
+<h2>二、地基：五维模型</h2>
+<p>整套系统的核心是一个五维框架（五维模型），用它把学生的能力指数外化成五个指标；所有学习系统功能都建在这个地基之上。</p>
+<table>
+  <tr><th>维度</th><th>名称</th><th>说明</th></tr>
+  <tr><td>K</td><td>知识掌握程度</td><td>作者说明已有相应观测渠道，本轮口述未展开；详见已完成的五维模型理论文档</td></tr>
+  <tr><td>A</td><td>知识熟练程度</td><td>作者说明已有相应观测渠道，本轮口述未展开；详见已完成的五维模型理论文档</td></tr>
+  <tr><td>T</td><td>创新迁移能力</td><td>作者说明已有相应观测渠道，本轮口述未展开；详见已完成的五维模型理论文档</td></tr>
+  <tr><td>Q</td><td>元认知能力</td><td>口述中未展开定义，详见已完成的五维模型理论文档</td></tr>
+  <tr><td>S</td><td>稳定性</td><td>客观指标：衡量每次考试的波动，与实际预期发挥之间的落差</td></tr>
+</table>
+<p>系统另设<b>知识图谱</b>：学生可以看到自己每一科各个知识点掌握得怎么样。</p>
+<p>作者补充：K、A、T 三个维度均有各自的观测渠道，本轮口述未提出，具体见已完成的五维模型理论文档（作者 AgainQ 在 GitHub 上的仓库 AI Learning System，为其第一个项目）。</p>
+
+<h2>三、三大模块：学 / 练 / 分析</h2>
+<ul>
+  <li><b>学</b>：利用 AI 辅助教练解答校内老师目前解答不了的疑惑，以及学生自己产生的一些问题（并非严格意义上的实时当场）。</li>
+  <li><b>练</b>：训练场，目前有十几个模块，主要练能力的<b>广度</b>（能力覆盖的方面）与<b>深度</b>（熟练度）。</li>
+  <li><b>分析</b>：
+    <ul>
+      <li><b>考试分析</b>：用 AI 对每次考试做有深度的分析，而不只是看错误率、失分率；包括分析学生的作答过程、定位思维断点，并与学生对话。</li>
+      <li><b>作业分析</b>：与考试分析相近，相当于考试分析的轻量版。</li>
+      <li><b>整体分析</b>：给出学生目前的整体画像如何、学习下一步应该是哪个方向；<b>其核心是产出学生的下一步学习计划</b>。</li>
+    </ul>
+  </li>
+  <li>以及其余<b>待补充</b>模块。</li>
+</ul>
+
+<h2>四、数据来源</h2>
+<p>学校内考试网站接口抓取的试卷、学生自己上传的试卷、学生上传的笔记、系统内置的试卷题库、网上组卷网抓取的试卷。</p>
+
+<h2>五、AI 模块</h2>
+<p>五个 AI 核心模块统筹于<b>一个大的智能体</b>。这个大智能体只作为引导：学生跟它对话、说自己要做什么，由它把请求路由到对应的教练。</p>
+<ol>
+  <li><b>追问教练</b>：以苏格拉底式追问为主要方式（但不限于此），帮学生弄清楚老师没有讲清楚的东西，或者在校内无法得到解决的问题。</li>
+  <li><b>学习方法教练</b>：元认知层的教练。例如把今天的笔记上传上去，它可以评价笔记记得如何；学生可以跟它对话，讨论这份笔记记得对自己的效果是什么样子。</li>
+  <li><b>分析教练</b>：分析学生的卷子和作业。</li>
+  <li><b>生活指导教练</b>：面向日常对话的生活指导（并非单纯闲聊）。</li>
+  <li><b>出题专家</b>：从系统内置的试卷题库，或者网上的组卷网抓取试卷，给学生出题。</li>
+</ol>
+
+<h2>六、双端同步</h2>
+<p>系统到时候为<b>双端同步</b>：一端在网站上，一端在微信小程序。微信小程序作为学生在校内的入口，也是一个轻量化的入口；网页端用于承载、查看比较多的内容。</p>
+
+<h2>七、附图</h2>
+<h3>图 1　系统总体结构</h3>
+<div class="fig"><svg viewBox="0 0 900 926" width="900" height="926" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b85"/></marker></defs><rect x="30" y="20" width="840" height="66" rx="10" fill="#eef1f6" stroke="#8a97ab" stroke-width="1.5"/><text x="450.0" y="47.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">系统定位与核心约束</text><text x="450.0" y="66.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">学生与教师的辅助工具 ｜ 校内正常上课与考试 ｜ 线上功能与线下学校功能有机结合</text><rect x="30" y="122" width="520" height="116" rx="10" fill="#e8f1ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="290.0" y="165.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">五维模型（系统地基）</text><text x="290.0" y="184.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">K 知识掌握 · A 知识熟练 · T 创新迁移 · Q 元认知 · S 稳定性</text><text x="290.0" y="203.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">把学生的能力指数外化为五个指标；所有功能建于此地基之上</text><rect x="580" y="122" width="290" height="116" rx="10" fill="#e8f1ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="725.0" y="165.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">知识图谱</text><text x="725.0" y="184.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">学生可看到自己每一科</text><text x="725.0" y="203.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">各知识点的掌握情况</text><line x1="290" y1="238" x2="290" y2="268" stroke="#5a6b85" stroke-width="1.4"/><line x1="725" y1="238" x2="725" y2="268" stroke="#5a6b85" stroke-width="1.4"/><line x1="170" y1="268" x2="730" y2="268" stroke="#5a6b85" stroke-width="1.4"/><line x1="170" y1="268" x2="170" y2="298" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><line x1="450" y1="268" x2="450" y2="298" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><line x1="730" y1="268" x2="730" y2="298" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="30" y="298" width="260" height="152" rx="10" fill="#f2f7ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="160.0" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">学</text><text x="160.0" y="368.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">AI 辅助教练</text><text x="160.0" y="387.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">解答校内老师目前解答不了的疑惑</text><text x="160.0" y="406.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">以及学生自己产生的一些问题</text><rect x="320" y="298" width="260" height="152" rx="10" fill="#f2f7ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="450.0" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">练 · 训练场</text><text x="450.0" y="368.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">目前十几个模块</text><text x="450.0" y="387.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">广度：能力覆盖的方面</text><text x="450.0" y="406.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">深度：熟练度</text><rect x="610" y="298" width="260" height="152" rx="10" fill="#f2f7ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="740.0" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">分析</text><text x="740.0" y="368.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">考试分析（过程 / 思维断点 / 对话）</text><text x="740.0" y="387.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">作业分析（轻量版）</text><text x="740.0" y="406.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">整体分析 → 下一步学习计划</text><rect x="300" y="490" width="300" height="66" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="450.0" y="517.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">引导智能体（统筹五个 AI 模块）</text><text x="450.0" y="536.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">只做引导：学生说明要做什么 → 路由到对应教练</text><line x1="450" y1="556" x2="450" y2="580" stroke="#5a6b85" stroke-width="1.4"/><line x1="110" y1="580" x2="790" y2="580" stroke="#5a6b85" stroke-width="1.4"/><rect x="30" y="602" width="160" height="112" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="110.0" y="633.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">追问教练</text><text x="110.0" y="652.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">苏格拉底式追问（不限于此）</text><text x="110.0" y="671.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">补老师没讲清 /</text><text x="110.0" y="690.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">校内解决不了的问题</text><line x1="110" y1="580" x2="110" y2="600" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="200" y="602" width="160" height="112" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="280.0" y="633.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">学习方法教练</text><text x="280.0" y="652.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">元认知层</text><text x="280.0" y="671.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">笔记上传 → 评价</text><text x="280.0" y="690.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">与讨论效果</text><line x1="280" y1="580" x2="280" y2="600" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="370" y="602" width="160" height="112" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="450.0" y="652.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">分析教练</text><text x="450.0" y="671.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">分析卷子与作业</text><line x1="450" y1="580" x2="450" y2="600" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="540" y="602" width="160" height="112" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="620.0" y="643.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">生活指导教练</text><text x="620.0" y="662.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">日常对话与生活指导</text><text x="620.0" y="681.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">（非单纯闲聊）</text><line x1="620" y1="580" x2="620" y2="600" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="710" y="602" width="160" height="112" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="790.0" y="643.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">出题专家</text><text x="790.0" y="662.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">内置题库 / 组卷网</text><text x="790.0" y="681.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">抓卷给学生出题</text><line x1="790" y1="580" x2="790" y2="600" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="30" y="748" width="840" height="66" rx="10" fill="#eef1f6" stroke="#8a97ab" stroke-width="1.5"/><text x="450.0" y="775.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">数据来源</text><text x="450.0" y="794.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">校内考试网站接口抓卷 ｜ 学生上传试卷与笔记 ｜ 内置试卷题库 ｜ 组卷网抓卷</text><rect x="30" y="840" width="840" height="66" rx="10" fill="#eef1f6" stroke="#8a97ab" stroke-width="1.5"/><text x="450.0" y="867.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">双端同步</text><text x="450.0" y="886.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">网页端：承载较多内容 ｜ 微信小程序：学生在校内的入口，轻量化入口</text></svg></div>
+<p class="cap">五维模型为地基，承托学 / 练 / 分析三大模块；知识图谱并列作为系统基础构成；五个 AI 教练统筹于一个只做路由的引导智能体；底部为数据来源与双端同步。</p>
+
+<h3>图 2　数据与分析流转</h3>
+<div class="fig"><svg viewBox="0 0 900 664" width="900" height="664" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b85"/></marker></defs><rect x="30" y="30" width="210" height="76" rx="10" fill="#eef1f6" stroke="#8a97ab" stroke-width="1.5"/><text x="135.0" y="62.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">校内考试网站接口</text><text x="135.0" y="81.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">抓取试卷</text><rect x="30" y="150" width="210" height="76" rx="10" fill="#eef1f6" stroke="#8a97ab" stroke-width="1.5"/><text x="135.0" y="182.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">学生上传</text><text x="135.0" y="201.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">试卷 / 笔记</text><rect x="30" y="290" width="210" height="76" rx="10" fill="#eef1f6" stroke="#8a97ab" stroke-width="1.5"/><text x="135.0" y="332.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">内置试卷题库</text><rect x="30" y="400" width="210" height="76" rx="10" fill="#eef1f6" stroke="#8a97ab" stroke-width="1.5"/><text x="135.0" y="432.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">组卷网</text><text x="135.0" y="451.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">抓取试卷</text><rect x="310" y="30" width="230" height="80" rx="10" fill="#f2f7ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="425.0" y="64.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">分析教练</text><text x="425.0" y="83.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">卷子 / 作业</text><rect x="310" y="390" width="230" height="80" rx="10" fill="#f2f7ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="425.0" y="424.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">学习方法教练</text><text x="425.0" y="443.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">笔记</text><rect x="310" y="500" width="230" height="80" rx="10" fill="#f2f7ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="425.0" y="534.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">出题专家</text><text x="425.0" y="553.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">从题库 / 组卷网取卷</text><rect x="620" y="30" width="250" height="100" rx="10" fill="#e8f1ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="745.0" y="65.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">考试分析 · 作业分析</text><text x="745.0" y="84.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">作答过程 · 思维断点 · 与学生对话</text><text x="745.0" y="103.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">作业分析为轻量版</text><rect x="620" y="160" width="250" height="90" rx="10" fill="#e8f1ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="745.0" y="199.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">整体分析</text><text x="745.0" y="218.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">当前整体画像 · 下一步方向</text><rect x="620" y="280" width="250" height="70" rx="10" fill="#dcecff" stroke="#3b6cb5" stroke-width="1.5"/><text x="745.0" y="309.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">下一步学习计划</text><text x="745.0" y="328.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">整体分析的核心产出</text><rect x="620" y="390" width="250" height="80" rx="10" fill="#e8f1ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="745.0" y="424.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">笔记评价与讨论</text><text x="745.0" y="443.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">记得如何 / 对自己的效果</text><rect x="620" y="500" width="250" height="80" rx="10" fill="#e8f1ff" stroke="#3b6cb5" stroke-width="1.5"/><text x="745.0" y="534.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">给学生出题 → 训练场</text><text x="745.0" y="553.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">广度 / 深度</text><line x1="240" y1="68" x2="308" y2="62" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><text x="274.0" y="60.0" text-anchor="middle" font-size="11" fill="#42536b" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif" style="paint-order:stroke;stroke:#fff;stroke-width:3px">试卷</text><line x1="240" y1="170" x2="308" y2="92" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><text x="274.0" y="126.0" text-anchor="middle" font-size="11" fill="#42536b" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif" style="paint-order:stroke;stroke:#fff;stroke-width:3px">试卷</text><line x1="240" y1="200" x2="284" y2="200" stroke="#5a6b85" stroke-width="1.6"/><line x1="284" y1="200" x2="284" y2="430" stroke="#5a6b85" stroke-width="1.6"/><line x1="284" y1="430" x2="308" y2="430" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><text x="296.0" y="425.0" text-anchor="middle" font-size="11" fill="#42536b" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif" style="paint-order:stroke;stroke:#fff;stroke-width:3px">笔记</text><line x1="240" y1="328" x2="250" y2="328" stroke="#5a6b85" stroke-width="1.6"/><line x1="240" y1="438" x2="250" y2="438" stroke="#5a6b85" stroke-width="1.6"/><line x1="250" y1="328" x2="250" y2="540" stroke="#5a6b85" stroke-width="1.6"/><line x1="250" y1="540" x2="308" y2="540" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><line x1="540" y1="70" x2="618" y2="76" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><text x="579.0" y="68.0" text-anchor="middle" font-size="11" fill="#42536b" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif" style="paint-order:stroke;stroke:#fff;stroke-width:3px">深度分析</text><line x1="540" y1="430" x2="618" y2="430" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><line x1="540" y1="540" x2="618" y2="540" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><line x1="745" y1="130" x2="745" y2="158" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><line x1="745" y1="250" x2="745" y2="278" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="30" y="600" width="840" height="44" rx="10" fill="#f7f9fc" stroke="#b9c3d1" stroke-width="1.5"/><text x="450.0" y="626.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">系统基础构成：五维模型（地基） · 知识图谱</text></svg></div>
+<p class="cap">卷子与笔记进入对应教练，产出深度分析、笔记评价、整体画像与下一步学习计划；题库与组卷网经出题专家供题给训练场。</p>
+
+<h3>图 3　AI 引导与路由</h3>
+<div class="fig"><svg viewBox="0 0 900 396" width="900" height="396" xmlns="http://www.w3.org/2000/svg" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b85"/></marker></defs><rect x="340" y="20" width="220" height="60" rx="10" fill="#eef1f6" stroke="#8a97ab" stroke-width="1.5"/><text x="450.0" y="44.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">学生</text><text x="450.0" y="63.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">说明自己要做什么</text><line x1="450" y1="80" x2="450" y2="128" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><text x="450.0" y="99.0" text-anchor="middle" font-size="11" fill="#42536b" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif" style="paint-order:stroke;stroke:#fff;stroke-width:3px">对话</text><rect x="290" y="128" width="320" height="78" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="450.0" y="152.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">引导智能体</text><text x="450.0" y="171.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">统筹五个 AI 核心模块，仅作引导</text><text x="450.0" y="190.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">把请求路由到对应教练</text><line x1="450" y1="206" x2="450" y2="240" stroke="#5a6b85" stroke-width="1.4"/><line x1="110" y1="240" x2="790" y2="240" stroke="#5a6b85" stroke-width="1.4"/><rect x="30" y="270" width="160" height="100" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="110.0" y="305.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">追问教练</text><text x="110.0" y="324.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">弄清老师没讲清 /</text><text x="110.0" y="343.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">校内解决不了的问题</text><line x1="110" y1="240" x2="110" y2="268" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="200" y="270" width="160" height="100" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="280.0" y="305.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">学习方法教练</text><text x="280.0" y="324.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">元认知层</text><text x="280.0" y="343.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">笔记评价与讨论</text><line x1="280" y1="240" x2="280" y2="268" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="370" y="270" width="160" height="100" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="450.0" y="314.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">分析教练</text><text x="450.0" y="333.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">卷子与作业</text><line x1="450" y1="240" x2="450" y2="268" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="540" y="270" width="160" height="100" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="620.0" y="305.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">生活指导教练</text><text x="620.0" y="324.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">日常对话与</text><text x="620.0" y="343.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">生活指导</text><line x1="620" y1="240" x2="620" y2="268" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/><rect x="710" y="270" width="160" height="100" rx="10" fill="#fff5e8" stroke="#c98a3b" stroke-width="1.5"/><text x="790.0" y="305.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">出题专家</text><text x="790.0" y="324.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">内置题库 / 组卷网</text><text x="790.0" y="343.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1a2b45" font-family="'PingFang SC','Microsoft YaHei','WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">给学生出题</text><line x1="790" y1="240" x2="790" y2="268" stroke="#5a6b85" stroke-width="1.6" marker-end="url(#ar)"/></svg></div>
+<p class="cap">学生说明意图后，由引导智能体分发到五个核心教练。</p>
+
+<h2>八、训练场模块清单</h2>
+<p>训练场现阶段收敛为两个模块（此前口述的「十几个模块」暂不作为规划范围，后续新增须先过反馈源登记）：</p>
+<table>
+  <tr><th>模块</th><th>练什么</th><th>内置反馈源</th><th>支撑维度</th><th>状态</th></tr>
+  <tr><td><b>思维疆场</b></td><td>能力的<b>广度</b>：覆盖更多思维路径与题型形态</td><td>模块内置判分 + 错误类型记账</td><td>K（识别）、T（迁移）</td><td>设想，待细化</td></tr>
+  <tr><td><b>熟练天梯</b></td><td>能力的<b>深度</b>：已会的知识做到快且稳</td><td>模块内置判分 + 用时与波动记录</td><td>A（熟练）、S（稳定）</td><td>设想，待细化</td></tr>
+</table>
+<p>登记原则（继承自老仓库的元规则）：<b>没有可验证反馈源的方向，不做。</b>两个模块的反馈源都是「系统自己判分」，天然闭环；新模块登记不出反馈源的，进待验证区，不进开发队列。</p>
+
+<h2>九、数据清单（目前实际能拿到什么）</h2>
+<p>依据 2026-12-10 作者智学网账号的一次完整实测抓取（863 KB 全字段扫描），字段级结论见社团项目《数据字典》《数据盘点报告》。</p>
+<h3>9.1 校内官方数据（智学网，已打通）</h3>
+<table>
+  <tr><th>数据</th><th>实测规模</th><th>支撑什么</th></tr>
+  <tr><td><b>逐题官方得分</b></td><td>考试 531 题（满分 331 / 半对 47 / 零分 153）+ 作业 1996 题（对 1465 / 错 531，官方二值判定）</td><td>对错事实——AI 不碰对错，只碰过程</td></tr>
+  <tr><td><b>答题卡图</b></td><td>22 张，覆盖 15/15 卷（100%）；手写过程清晰可 OCR</td><td>学生过程——缺失集做差的「学生侧」主输入；<b>签名约 40 分钟过期，必须当场落盘</b>（工具已实现）</td></tr>
+  <tr><td><b>主观题识别</b></td><td><code>subTopics</code> 非空 = 146 道（27%）</td><td>「只审解答题」的边界可直接实现，无需额外接口</td></tr>
+  <tr><td><b>批改记录</b></td><td>147 条，含改判案例（12 分 → 9 分）</td><td>「同一处丢过几次」的直接素材</td></tr>
+  <tr><td><b>标准答案（部分）</b></td><td>错题本 64 条全是图片 URL；作业题 <code>answer</code> 文本 1213/1996 条</td><td>二级标准答案源（一级官方答案在考试侧为 0）</td></tr>
+  <tr><td><b>总分与等级</b></td><td>scoreRate、班级/年级等级块、官方话术</td><td>S（稳定性）与展示层</td></tr>
+</table>
+<h3>9.2 已知缺口（决定判定层上限）</h3>
+<ul>
+  <li><b>题干（做对的题）无来源</b>：接口不给，答题卡图上也没有（只有题号和作答）。</li>
+  <li><b>官方知识点未接</b>（<code>getExamPointsAndScoringAbility</code>）→ K 记账暂缺官方锚点。</li>
+  <li><b>解析无用</b>：64 条错题解析全部是「略」。</li>
+  <li><b>半对 47 道有过程图、无标准答案图</b>：而「半对」恰是「松」候选池；缺失集做差目前只对 19 道「主观题 ∩ 错题本」有完整原料。</li>
+  <li><b>答题卡图上无批改红笔痕迹、无分数叠印</b>：分数只能取字段，不能读图。</li>
+</ul>
+<h3>9.3 其他数据源</h3>
+<table>
+  <tr><th>来源</th><th>内容</th><th>状态</th></tr>
+  <tr><td>学生拍照上传</td><td>试卷 / 答题卡 → OCR → 笔迹步骤转录</td><td>老仓库有 PRD 与实现参考；转录准确率待验证</td></tr>
+  <tr><td>训练场自产数据</td><td>思维疆场 / 熟练天梯的作答记录</td><td>设想；反馈源内置（系统判分），天然闭环，是 K/A/T 的直接观测渠道</td></tr>
+  <tr><td>内置题库</td><td>题型参考过程（referenceProcess）49 条起步</td><td>已有存量；「从未当判定依据用过」，待验证</td></tr>
+  <tr><td>组卷网抓取</td><td>外部题目供给</td><td>设想，未验证</td></tr>
+  <tr><td>笔记上传 / 教练对话 / 自报数据</td><td>学习方法教练输入、S1~S4 自报</td><td>2.0 之后；当前采集冻结（决策 048：只保留拍照一项）</td></tr>
+</table>
+<p>提醒：《数据字典》记录了六个类型坑（「没有」的三种形态、两套百分刻度并存、题号类型不一致等），任何写入判定层的代码先过归一化。</p>
+
+<h2>十、老仓库资产复用清单</h2>
+<p>老仓库（again-q/ai-learning-system，小程序版）定位为<b>判据与可参考实现的资料库</b>，不再作为新系统的工程底座。逐项三态标注：</p>
+<h3>10.1 判据继承（直接进新蓝图）</h3>
+<ul>
+  <li><b>五维理论文档 v3.1</b>：K/A/T/Q/S 的公式、边界情况、数学性质与自述局限。</li>
+  <li><b>K 算子</b>（决策 060）：难度加权正确率，× 100 的卷面分读法，含「刷简单题刷满」的已知取舍。</li>
+  <li><b>A / U 算子</b>（决策 063）：随机前沿分析、λ 轴、期望过程分曲线——已通过 17 道真题六项验证。</li>
+  <li><b>镜子三性质</b>（可核验 / 可执行 / 可反驳）+ <b>五条准入判据</b>（不揣测心理、「粗心」不是原因等）。</li>
+  <li><b>元规则</b>：没有可验证反馈源的方向，不做（已升格为第八章的模块登记原则）。</li>
+  <li><b>产出形态</b>：缺失集 = 标准步骤集 − 笔迹步骤集，每次观察归 K / T / S 三类。</li>
+  <li><b>脚手架撤除阶梯</b>（1.0 → 2.0 → 成熟）与<b>采集层冻结原则</b>（决策 048）。</li>
+</ul>
+<h3>10.2 实现参考（代码与流程可抄）</h3>
+<ul>
+  <li>拍照 → OCR → 笔迹步骤转录链路（含完整 PRD 与评审报告）。</li>
+  <li>诊断引擎六阶段流水线、镜子原则报告生成。</li>
+  <li>小程序框架 + CloudBase 云函数基座。</li>
+  <li>知识图谱前端（含镜头移动交互设计）——图谱降为背景层后仍可复用其交互。</li>
+  <li>RAG 题型检索管线。</li>
+  <li>工程化纪律：PRD → 评审 → 编码审查包 → decision-log（新项目可裁剪使用）。</li>
+</ul>
+<h3>10.3 不复用</h3>
+<ul>
+  <li>节点化 + LangGraph 重构（为「每模块可单独测」付的成本，对新切片是负债）。</li>
+  <li>「图谱页唯一入口」的入口设计（新蓝图入口 = 引导智能体）。</li>
+  <li>知识图谱作主轴（原判断基于高分段 K 饱和假设，人群定稿后需复核）。</li>
+  <li>「只追加不改史」的文档纪律（新项目采用轻量的「现行口径」方式）。</li>
+  <li>单人自用的合规姿势（数据上云后需重新设计用户隔离与授权）。</li>
+</ul>
+
+<h2>十一、技术验证清单（P0 优先）</h2>
+<table>
+  <tr><th>#</th><th>验证问题</th><th>方法</th><th>通过标准（建议）</th></tr>
+  <tr><td>1</td><td><b>过程审阅回溯验证</b>（现成第一步，成本接近零）</td><td>重抓落盘 22 张答题卡图后：19 道「主观题 ∩ 错题本」直接做缺失集做差；47 道半对做「过程质量点评」，AI 报的扣分点与官方逐题扣分对账</td><td>重合率达到可解释水平（n=1，作者本人数据）</td></tr>
+  <tr><td>2</td><td><b>标准解法兜底是否可靠</b></td><td>现状：AI 自解一致率实测 22.9%、考试官方答案 0 道、作业文本答案 1213 条、题库召回从未当过判据。组合「作业文本 + 题库召回 + AI 自解 + 人工复核」，抽 30~50 题测</td><td>判据一致率 ≥ 85%</td></tr>
+  <tr><td>3</td><td><b>五维指数与下次成绩的相关性</b></td><td>用已有 K / A 算子跑历史考试数据，S 接线，观察 P_exp 与实际分差 d 的分布</td><td>≥ 2~3 次考试后偏差分布收敛，无系统性方向偏差</td></tr>
+  <tr><td>4</td><td><b>双端最小同步</b></td><td>一份分析结果，小程序与网页端同源可见</td><td>同一数据模型、同一账号、写读一致</td></tr>
+  <tr><td>5</td><td><b>引导智能体路由准确率</b></td><td>50 条意图测试集（要追问 / 要分析 / 要出题 / 要评笔记 / 闲聊）</td><td>正确率 ≥ 90%，误路由有兜底话术</td></tr>
+  <tr><td>6</td><td><b>小程序入口可行性</b></td><td>教育类目主体要求、AI 生成内容审核、备案与域名</td><td>得出「能发 / 不能发」的明确结论；失败则入口降级为网页 + 轻量 H5</td></tr>
+</table>
+
+<h2>十二、待拍板事项（蓝图定稿前逐条销号）</h2>
+<table>
+  <tr><th>#</th><th>事项</th><th>说明</th></tr>
+  <tr><td>1</td><td><b>K 定义二选一</b>（矛盾 1）</td><td>「补完就满、不靠重复」的状态口径 vs 加权正确率的频率口径，在「同一知识点反复做」上结论相反</td></tr>
+  <tr><td>2</td><td><b>S 量纲修正</b>（矛盾 2）</td><td>A 换到 λ 轴后，P_exp = w_K·K + w_A·A + w_T·T 的加权量纲已不成立，理论改了 A 没回头改 S</td></tr>
+  <tr><td>3</td><td><b>Q 数据源归属</b>（矛盾 3）</td><td>判据集用「涂改痕迹 → 归 Q」，但宪法规定 Q 只从思维链、不接受任何代理指标</td></tr>
+  <tr><td>4</td><td><b>五维是否外化给学生看</b></td><td>建议：五维作内部地基，对外展示用镜子报告 + 档位读法（如「L6 中档→中上」）</td></tr>
+  <tr><td>5</td><td><b>采集解冻时机</b></td><td>1.0 只保留拍照 → 2.0 才开教练对话、笔记上传；蓝图全景图须配阶段轴，避免第一天铺五教练</td></tr>
+  <tr><td>6</td><td><b>数据上云的隔离与授权</b></td><td>本地自用 → 小程序云端后：谁来抓（凭证是否上云）、存谁的、给谁看；聚合之前仅本人可见</td></tr>
+  <tr><td>7</td><td><b>知识图谱的角色</b></td><td>入口（老仓库）/ 背景层（现行口径）/ 基础构成（本蓝图），三方三种说法需统一</td></tr>
+  <tr><td>8</td><td><b>服务人群与分段策略</b></td><td>终局全分段；首期切片待定（原口径只服务卡瓶颈的高分段，该边界是否沿用需重议）</td></tr>
+</table>
+</div></body></html>

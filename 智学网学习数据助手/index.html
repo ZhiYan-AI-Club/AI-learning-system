@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>智学网学习数据助手 · 一键导出成绩单</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+<style>
+  :root {
+    --brand: #2f6feb;
+    --brand-dark: #1f52b8;
+    --brand-soft: #eaf1ff;
+    --ink: #17233d;
+    --ink-2: #48587a;
+    --ink-3: #7a89a8;
+    --line: #e3e9f4;
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ok: #17a673;
+    --warn: #e08a00;
+    --bad: #dc3b3b;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(28, 54, 105, .08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(180deg, #eef3ff 0, var(--bg) 380px);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* 顶部 */
+  header { padding: 34px 0 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #4b86ff, #2f6feb); color: #fff; font-size: 24px;
+    box-shadow: 0 8px 18px rgba(47, 111, 235, .32);
+  }
+  h1 { font-size: 22px; margin: 0; letter-spacing: .3px; }
+  header .sub { color: var(--ink-3); font-size: 13px; margin-top: 4px; }
+  .pill {
+    margin-left: auto; font-size: 12.5px; color: var(--ok); background: #e7f8f0;
+    border: 1px solid #c6efdd; padding: 7px 13px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* 步骤条 */
+  .steps { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .step {
+    flex: 1 1 200px; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 15px; display: flex; align-items: center; gap: 11px; font-size: 14px; color: var(--ink-3);
+  }
+  .step .n {
+    width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+    background: #eef2f9; color: var(--ink-3); font-size: 13px; font-weight: 700; flex: none;
+  }
+  .step.active { border-color: #bdd1ff; background: var(--brand-soft); color: var(--brand-dark); font-weight: 600; }
+  .step.active .n { background: var(--brand); color: #fff; }
+  .step.done { color: var(--ok); border-color: #c6efdd; background: #f1fbf7; }
+  .step.done .n { background: var(--ok); color: #fff; }
+
+  /* 卡片 */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 26px 28px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 17px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  .card .hint { color: var(--ink-3); font-size: 13.5px; line-height: 1.7; margin: 0 0 18px; }
+
+  /* 标签页 */
+  .tabs { display: flex; gap: 8px; background: #f1f4fa; padding: 5px; border-radius: 12px; margin-bottom: 20px; }
+  .tab {
+    flex: 1; border: 0; background: transparent; padding: 11px 8px; border-radius: 9px; cursor: pointer;
+    font-size: 14.5px; color: var(--ink-2); font-family: inherit; transition: .16s; font-weight: 500;
+  }
+  .tab:hover { background: #e7ecf7; }
+  .tab.on { background: #fff; color: var(--brand-dark); box-shadow: 0 2px 8px rgba(28, 54, 105, .1); font-weight: 700; }
+  .tab .tag { font-size: 11px; background: var(--ok); color: #fff; border-radius: 6px; padding: 1px 5px; margin-left: 5px; vertical-align: 1px; }
+
+  .pane { display: none; }
+  .pane.on { display: block; animation: fade .22s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* 表单 */
+  label { display: block; font-size: 13.5px; font-weight: 600; margin: 0 0 7px; color: var(--ink-2); }
+  input[type=text], input[type=password], textarea, select {
+    width: 100%; border: 1px solid #d7e0ef; border-radius: 10px; padding: 12px 14px; font-size: 15px;
+    font-family: inherit; color: var(--ink); background: #fbfcff; transition: .15s; outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--brand); background: #fff; box-shadow: 0 0 0 3px rgba(47, 111, 235, .13); }
+  textarea { resize: vertical; min-height: 108px; font-size: 13px; font-family: ui-monospace, Consolas, monospace; line-height: 1.5; }
+  .field { margin-bottom: 15px; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .row > .field { flex: 1 1 220px; }
+
+  .btn {
+    border: 0; border-radius: 10px; padding: 13px 22px; font-size: 15px; font-weight: 700;
+    font-family: inherit; cursor: pointer; transition: .16s; background: var(--brand); color: #fff;
+    box-shadow: 0 6px 16px rgba(47, 111, 235, .28);
+  }
+  .btn:hover:not(:disabled) { background: var(--brand-dark); transform: translateY(-1px); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+  .btn.ghost { background: #fff; color: var(--brand-dark); border: 1px solid #cddcff; box-shadow: none; }
+  .btn.ghost:hover:not(:disabled) { background: var(--brand-soft); }
+  .btn.green { background: var(--ok); box-shadow: 0 6px 16px rgba(23, 166, 115, .28); }
+  .btn.green:hover:not(:disabled) { background: #128a5f; }
+  .btn.wide { width: 100%; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+
+  .note {
+    background: #fff8e8; border: 1px solid #ffe2ab; border-radius: 10px; padding: 12px 14px;
+    font-size: 13px; color: #7a5a13; line-height: 1.7;
+  }
+  .note b { color: #6b4c00; }
+  .tip { font-size: 12.5px; color: var(--ink-3); line-height: 1.7; margin-top: 10px; }
+
+  .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 7px; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+  /* 读取进度 */
+  .progress { height: 9px; background: #eef2f9; border-radius: 999px; overflow: hidden; margin: 16px 0 10px; }
+  .progress > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #4b86ff, #2f6feb); transition: width .35s; }
+  .log {
+    background: #0f1729; color: #c7d6f5; border-radius: 10px; padding: 14px 16px; font-size: 12.5px;
+    font-family: ui-monospace, Consolas, monospace; max-height: 200px; overflow: auto; line-height: 1.9;
+  }
+  .log div { white-space: pre-wrap; word-break: break-all; }
+  .log .ok { color: #6ee7b7; }
+  .log .err { color: #fca5a5; }
+
+  /* 结果 */
+  .user-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .avatar {
+    width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #7ea6ff, #2f6feb);
+    color: #fff; font-size: 22px; font-weight: 700; display: grid; place-items: center; flex: none; overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .user-card .name { font-size: 19px; font-weight: 700; }
+  .user-card .meta { font-size: 13px; color: var(--ink-3); margin-top: 5px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 18px; }
+  .stat { background: #f7f9fe; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat .k { font-size: 12.5px; color: var(--ink-3); }
+  .stat .v { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--brand-dark); letter-spacing: .5px; }
+  .stat .v small { font-size: 13px; font-weight: 600; color: var(--ink-3); margin-left: 3px; }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 22px 0 14px; }
+  .toolbar .grow { flex: 1; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eef1f7; }
+  th { background: #f7f9fe; color: var(--ink-2); font-weight: 700; font-size: 12.5px; white-space: nowrap; position: sticky; top: 0; }
+  tbody tr:hover { background: #fafcff; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .table-wrap { max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .empty { text-align: center; color: var(--ink-3); padding: 40px 0; font-size: 14px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .b-ok { background: #e7f8f0; color: #0f7a54; }
+  .b-warn { background: #fff6e5; color: #96620a; }
+  .b-bad { background: #fdecec; color: #b32525; }
+
+  details.exam { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #fff; }
+  details.exam > summary {
+    cursor: pointer; padding: 13px 16px; list-style: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 14px; font-weight: 600;
+  }
+  details.exam > summary::-webkit-details-marker { display: none; }
+  details.exam > summary:hover { background: #fafcff; }
+  details.exam[open] > summary { border-bottom: 1px solid var(--line); background: #fbfcff; }
+  details.exam .chev { margin-left: auto; color: var(--ink-3); transition: .2s; font-size: 12px; }
+  details.exam[open] .chev { transform: rotate(180deg); }
+  .ex-name { font-size: 14.5px; }
+  .ex-time { color: var(--ink-3); font-weight: 500; font-size: 12.5px; }
+  .exam-body { padding: 14px 16px 18px; }
+  .exam-body h4 { margin: 18px 0 9px; font-size: 13.5px; color: var(--ink-2); }
+  .exam-body h4:first-child { margin-top: 0; }
+  .score-chip { font-size: 12px; background: var(--brand-soft); color: var(--brand-dark); border-radius: 8px; padding: 3px 9px; font-weight: 700; white-space: nowrap; }
+  .warn-line { background: #fff6e5; color: #96620a; border-radius: 8px; padding: 9px 12px; font-size: 13px; margin-bottom: 12px; }
+
+  table.mini { font-size: 13px; }
+  table.mini th, table.mini td { padding: 8px 10px; }
+  table.mini tr.sum td { font-weight: 800; background: #f7f9fe; border-top: 2px solid #dde5f3; }
+
+  .topic-group { margin-bottom: 12px; }
+  .tg-title { font-size: 12.5px; color: var(--ink-3); margin-bottom: 7px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .topic {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; background: #f7f9fe;
+    border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; color: var(--ink-2); max-width: 100%;
+  }
+  .topic b { color: var(--ink); }
+  .topic i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: #c9d4e6; }
+  .topic i.ok { background: var(--ok); }
+  .topic i.part { background: var(--warn); }
+  .topic i.zero { background: var(--bad); }
+
+  .err-item { border-left: 3px solid #ffd08a; padding: 9px 0 9px 13px; margin-bottom: 12px; font-size: 13px; color: var(--ink-2); line-height: 1.8; }
+  .err-item b { color: var(--ink); }
+  .err-item .q { color: var(--ink); margin-bottom: 4px; }
+  .err-item .a { color: #0f7a54; }
+  .err-item .x { color: #b32525; }
+
+  .section-head { display: flex; align-items: center; gap: 12px; margin: 30px 0 14px; flex-wrap: wrap; }
+  .section-head h3 { font-size: 16px; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .section-head .count { font-size: 12px; background: var(--brand-soft); color: var(--brand-dark); border-radius: 999px; padding: 2px 9px; font-weight: 700; }
+  .head-tools { margin-left: auto; display: flex; gap: 8px; }
+  .mini-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-2); border-radius: 8px;
+    padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit;
+  }
+  .mini-btn:hover { background: var(--brand-soft); color: var(--brand-dark); border-color: #cddcff; }
+
+  .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 16px; }
+  .kv-item { background: #f7f9fe; border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; }
+  .kv-item span { display: block; font-size: 12px; color: var(--ink-3); margin-bottom: 3px; }
+  .kv-item b { font-size: 14px; word-break: break-all; }
+
+  /* 官网登录 */
+  .site-box { display: flex; flex-direction: column; gap: 14px; }
+  .site-step {
+    display: flex; gap: 15px; background: #f9fbff; border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .site-num {
+    width: 27px; height: 27px; border-radius: 50%; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none;
+  }
+  .site-text { flex: 1; min-width: 0; }
+  .site-text b { font-size: 14.5px; }
+  .site-text p { margin: 5px 0 11px; font-size: 13px; color: var(--ink-3); line-height: 1.75; }
+  .site-text p:last-child { margin-bottom: 0; }
+  .state-line { margin-top: 11px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+  .state-line .yes { color: var(--ok); font-weight: 700; }
+  .state-line .no { color: var(--warn); font-weight: 700; }
+  .state-line code { background: #f1f4fa; padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 20px); background: #17233d; color: #fff;
+    padding: 13px 22px; border-radius: 11px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s;
+    box-shadow: 0 12px 30px rgba(0,0,0,.24); z-index: 99; max-width: 90vw; text-align: center;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast.bad { background: #b32525; }
+
+  footer { text-align: center; color: var(--ink-3); font-size: 12.5px; line-height: 1.9; padding: 24px 0 0; }
+  footer a { color: var(--ink-3); text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .card { padding: 20px 17px; }
+    h1 { font-size: 19px; }
+    header { padding-top: 22px; }
+    .pill { margin-left: 0; }
+    .step { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">📊</div>
+    <div>
+      <h1>智学网学习数据助手</h1>
+      <div class="sub">登录一次，把成绩、排名、错题、作业整理成一张 Excel 表</div>
+    </div>
+    <div class="pill">🔒 只在本机运行 · 不经过任何服务器</div>
+  </header>
+
+  <div class="steps">
+    <div class="step active" id="step1"><span class="n">1</span>登录智学网</div>
+    <div class="step" id="step2"><span class="n">2</span>一键读取数据</div>
+    <div class="step" id="step3"><span class="n">3</span>查看并导出</div>
+  </div>
+
+  <!-- ============ 第一步：登录 ============ -->
+  <section class="card" id="cardLogin">
+    <h2>第一步 · 登录你的智学网账号</h2>
+    <p class="hint">最省事的办法是<b>跳到官网登录</b>：验证码、滑块、单点登录全交给智学网自己的页面，登录完成后回到这里点一下抓取就行。</p>
+
+    <div class="tabs">
+      <button class="tab on" data-pane="site">🌐 去官网登录<span class="tag">推荐</span></button>
+      <button class="tab" data-pane="pwd">🔑 账号密码</button>
+      <button class="tab" data-pane="cookie">🍪 粘贴 Cookie</button>
+    </div>
+
+    <!-- 官网登录（代理） -->
+    <div class="pane on" id="pane-site">
+      <div class="site-box">
+        <div class="site-step">
+          <div class="site-num">1</div>
+          <div class="site-text">
+            <b>打开智学网官方登录页</b>
+            <p>点下面的按钮，会在新窗口打开智学网的登录页（地址是本机，背后连的是官网）。在这个页面里像平时一样登录就行。</p>
+            <button class="btn" id="btnOpenSite">🌐 打开智学网登录页</button>
+          </div>
+        </div>
+        <div class="site-step">
+          <div class="site-num">2</div>
+          <div class="site-text">
+            <b>在官网页面里登录</b>
+            <p>账号密码、验证码、滑块都行，官网要什么就给什么。登录成功能看到智学网首页就说明成了。</p>
+          </div>
+        </div>
+        <div class="site-step">
+          <div class="site-num">3</div>
+          <div class="site-text">
+            <b>回到这里，点「抓取登录状态」</b>
+            <p>本机会自动把刚才登录的状态收下来，不用你复制任何东西。</p>
+            <div class="btn-row">
+              <button class="btn green" id="btnCapture">✅ 抓取登录状态</button>
+              <button class="btn ghost" id="btnCheckState">检查一下登录了没</button>
+            </div>
+            <div class="state-line" id="proxyState"></div>
+          </div>
+        </div>
+      </div>
+      <p class="tip">🔒 这个页面是本机转发的官网页面，密码由官网自己加密提交，本程序不解析、不保存。</p>
+    </div>
+
+    <!-- 账密 -->
+    <div class="pane" id="pane-pwd">
+      <div class="row">
+        <div class="field">
+          <label for="account">智学网账号</label>
+          <input id="account" type="text" placeholder="手机号 / 准考证号 / 邮箱" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">密码</label>
+          <input id="password" type="password" placeholder="初始密码通常是 111111" autocomplete="current-password" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnPwd">登录我的账号</button>
+      </div>
+      <p class="tip">密码只用于向智学网官方发起登录，不会保存、不会上传。官网开了滑块验证，<b>拖动滑块</b>是正常的，照做即可。</p>
+    </div>
+
+    <!-- Cookie -->
+    <div class="pane" id="pane-cookie">
+      <div class="note">
+        <b>怎么拿到 Cookie？</b><br />
+        1. 用电脑浏览器打开 <a href="https://www.zhixue.com" target="_blank" rel="noreferrer">www.zhixue.com</a> 并登录；<br />
+        2. 按 <b>F12</b> 打开开发者工具 → 顶部选 <b>Application / 应用</b> → 左侧 <b>Cookies</b> → <b>https://www.zhixue.com</b>；<br />
+        3. 或者更简单：在 <b>Network / 网络</b> 里随便点一个请求，找到 <b>Cookie:</b> 那一行，整行复制；
+        <br />4. 把复制到的内容粘到下面（形如 <code>loginUserName=xxx; JSESSIONID=xxx; ...</code>）。
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="cookieBox">粘贴 Cookie</label>
+        <textarea id="cookieBox" placeholder="loginUserName=13800000000; JSESSIONID=ABCD...; tlsysSessionId=..."></textarea>
+      </div>
+      <div class="btn-row"><button class="btn" id="btnCookie">用 Cookie 登录</button></div>
+    </div>
+  </section>
+
+  <!-- ============ 第二步：读取 ============ -->
+  <section class="card" id="cardCollect" style="display:none">
+    <h2>第二步 · 开始读取你的学习数据</h2>
+    <p class="hint" id="collectHint">点击下面的按钮，程序会并发翻找你所有的考试记录。场次越多越久，通常几十秒到两分钟。</p>
+
+    <div class="row" style="margin-bottom:16px">
+      <div class="field" style="flex:0 0 200px">
+        <label for="scopeLimit">读取范围</label>
+        <select id="scopeLimit">
+          <option value="0">全部考试（推荐）</option>
+          <option value="5">最近 5 场</option>
+          <option value="10">最近 10 场</option>
+          <option value="20">最近 20 场</option>
+        </select>
+      </div>
+      <div class="field" style="flex:0 0 240px">
+        <label for="scopeDetail">要不要题目明细</label>
+        <select id="scopeDetail">
+          <option value="1">要（含错题本，慢一点）</option>
+          <option value="0">不要（只导出成绩和排名，更快）</option>
+        </select>
+      </div>
+      <div class="field" style="flex:0 0 220px">
+        <label for="scopeSpeed">读取速度</label>
+        <select id="scopeSpeed">
+          <option value="3">快 · 3 并发（推荐）</option>
+          <option value="1">稳 · 1 并发（最不易触发风控）</option>
+          <option value="5">更快 · 5 并发</option>
+          <option value="6">极速 · 6 并发（封顶）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn green" id="btnCollect">🚀 开始读取</button>
+      <button class="btn ghost" id="btnSkip">跳过，直接看已有数据</button>
+      <button class="btn ghost" id="btnBackLogin">← 返回第一步，重新登录</button>
+    </div>
+
+    <div class="progress"><i id="bar"></i></div>
+    <div class="log" id="log"><div>等待开始…</div></div>
+  </section>
+
+  <!-- ============ 第三步：结果（全部数据直接铺开） ============ -->
+  <section class="card" id="cardResult" style="display:none">
+    <h2>第三步 · 你的全部数据</h2>
+    <div class="user-card">
+      <div class="avatar" id="avatar">学</div>
+      <div>
+        <div class="name" id="userName">—</div>
+        <div class="meta" id="userMeta">—</div>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div id="studentCard"></div>
+
+    <div class="toolbar">
+      <button class="btn" id="btnXlsx">⬇️ 下载 Excel（推荐）</button>
+      <button class="btn ghost" id="btnCsv">⬇️ 下载 CSV（压缩包）</button>
+      <button class="btn ghost" id="btnJson">⬇️ 下载原始数据 JSON</button>
+      <button class="btn ghost" id="btnRefresh">🔄 重新读取</button>
+      <button class="btn ghost" id="btnLogout" style="margin-left:auto">退出登录</button>
+    </div>
+
+    <div class="section-head" id="examSectionHead">
+      <h3>📘 考试记录 <span class="count" id="examCount">0</span></h3>
+      <div class="head-tools">
+        <button class="mini-btn" id="btnExpandAll">全部展开</button>
+        <button class="mini-btn" id="btnCollapseAll">全部收起</button>
+      </div>
+    </div>
+    <div id="examList"></div>
+
+    <div class="section-head">
+      <h3>📝 作业记录 <span class="count" id="hwCount">0</span></h3>
+    </div>
+    <div id="homeworkList"></div>
+  </section>
+
+  <footer>
+    本工具在本地运行，只读取你自己的数据，不上传、不留存。<br />
+    接口实现参考了开源项目
+    <a href="https://github.com/anwenhu/zhixuewang-python" target="_blank" rel="noreferrer">zhixuewang-python</a> 与
+    <a href="https://github.com/immoses648/zhixue_webapi" target="_blank" rel="noreferrer">zhixue_webapi</a>。
+    智学网改版可能导致功能失效，届时请改用「粘贴 Cookie」方式。
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== 全局状态 ===================== */
+const S = { sid: '', profile: null, data: null, collecting: false };
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v == null ? '' : v)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const num = (v) => (v === null || v === undefined || v === '' || isNaN(Number(v))) ? '' : Number(v);
+const fmt = (v, digits) => {
+  const n = num(v);
+  if (n === '') return '—';
+  return digits === undefined ? String(Math.round(n * 10) / 10) : n.toFixed(digits);
+};
+
+function toast(msg, bad) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast on' + (bad ? ' bad' : '');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = 'toast'; }, 3600);
+}
+
+async function api(path, body) {
+  const opt = body === undefined ? { method: 'GET' } :
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  const res = await fetch(path, opt);
+  const text = await res.text();
+  let data;
+  try { data = JSON.parse(text); } catch (e) { throw new Error('服务返回异常：' + text.slice(0, 120)); }
+  if (data && data.ok === false) {
+    const err = new Error(data.message || '操作失败');
+    err.payload = data;
+    throw err;
+  }
+  return data;
+}
+
+function setStep(n) {
+  for (let i = 1; i <= 3; i++) {
+    const el = $('step' + i);
+    el.className = 'step' + (i < n ? ' done' : i === n ? ' active' : '');
+  }
+}
+
+/* ===================== 标签切换 ===================== */
+document.querySelectorAll('.tab[data-pane]').forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab[data-pane]').forEach((b) => b.classList.toggle('on', b === btn));
+    document.querySelectorAll('#cardLogin .pane').forEach((p) => p.classList.remove('on'));
+    $('pane-' + btn.dataset.pane).classList.add('on');
+  };
+});
+
+/* 全部展开 / 收起 */
+$('btnExpandAll').onclick = () => {
+  document.querySelectorAll('#examList details.exam').forEach((el) => { el.open = true; });
+};
+$('btnCollapseAll').onclick = () => {
+  document.querySelectorAll('#examList details.exam').forEach((el) => { el.open = false; });
+};
+
+/* ===================== 官网登录（本机代理） ===================== */
+$('btnOpenSite').onclick = () => {
+  window.open('/p/login.html', '_blank', 'noopener');
+  $('proxyState').innerHTML = '已在新窗口打开。<span class="no">在那边登录完成后，回到这里点「抓取登录状态」。</span>';
+};
+
+function paintProxyState(st) {
+  const box = $('proxyState');
+  if (!st) return;
+  if (st.loggedIn) {
+    const names = (st.cookieNames || []).slice(0, 8).join(', ');
+    box.innerHTML = '<span class="yes">✓ 检测到已登录' +
+      (st.loginName ? '：' + esc(st.loginName) : '') + '</span>' +
+      '<br /><small style="color:#7a89a8">可以点上面的「抓取登录状态」了</small>';
+    return;
+  }
+  if (st.hasCookie) {
+    box.innerHTML = '<span class="no">还没登录成功。</span>' +
+      '已经连上智学网了，但那个窗口里还没完成登录——请在里面登录到能看见首页，再回来。';
+    return;
+  }
+  box.innerHTML = '<span class="no">还没有连上智学网。</span>' +
+    '请先点「打开智学网登录页」，在那个窗口里登录。';
+}
+
+async function refreshProxyState(silent) {
+  try {
+    const st = await api('/api/proxy/state');
+    paintProxyState(st);
+    return st;
+  } catch (e) {
+    if (!silent) toast(e.message, true);
+    return null;
+  }
+}
+
+$('btnCheckState').onclick = () => refreshProxyState(false);
+
+$('btnCapture').onclick = async () => {
+  const btn = $('btnCapture');
+  btn.disabled = true; btn.textContent = '正在读取…';
+  try {
+    const res = await api('/api/proxy/capture', {});
+    onLoggedIn(res.profile, '已从官网登录状态接管成功');
+  } catch (e) {
+    toast(e.message, true);
+    $('proxyState').innerHTML = '<span class="no">没抓到登录状态。</span>' +
+      '请确认那个新窗口里已经登录成功（能看到智学网首页），再点一次。';
+  } finally {
+    btn.disabled = false; btn.textContent = '✅ 抓取登录状态';
+  }
+};
+
+/* 自动接管：只要在官网页面上登录成功，这里立刻自己抓过来，不用点按钮 */
+let capturing = false;
+async function autoCapture() {
+  if (capturing || S.sid) return;
+  if (!$('cardLogin') || $('cardLogin').style.display === 'none') return;
+  const st = await refreshProxyState(true);
+  if (!st || !st.loggedIn) return;
+  capturing = true;
+  try {
+    const res = await api('/api/proxy/capture', {});
+    onLoggedIn(res.profile, '已自动读到你的登录状态：' + (res.profile.name || ''));
+  } catch (e) {
+    /* 还没完全就绪，下一轮再试 */
+  } finally {
+    capturing = false;
+  }
+}
+
+/* 每 2 秒瞄一眼：官网那边登进去没有 */
+setInterval(() => { autoCapture(); }, 2000);
+
+/* ===================== 账密 / Cookie 登录 ===================== */
+$('btnPwd').onclick = async () => {
+  const account = $('account').value.trim();
+  const password = $('password').value;
+  if (!account || !password) return toast('账号和密码都要填哦', true);
+  const btn = $('btnPwd');
+  btn.disabled = true; btn.textContent = '正在登录…';
+  try {
+    const res = await api('/api/login/password', { account, password });
+    onLoggedIn(res.profile, '登录成功');
+  } catch (e) {
+    toast(e.message, true);
+    if (e.payload && e.payload.code === 'login_') showCookieFallback();
+  } finally { btn.disabled = false; btn.textContent = '登录我的账号'; }
+};
+
+$('btnCookie').onclick = async () => {
+  const cookie = $('cookieBox').value.trim();
+  if (!cookie) return toast('请先粘贴 Cookie', true);
+  const btn = $('btnCookie');
+  btn.disabled = true; btn.textContent = '正在验证…';
+  try {
+    const res = await api('/api/login/cookie', { cookie });
+    onLoggedIn(res.profile, '登录成功');
+  } catch (e) {
+    toast(e.message, true);
+  } finally { btn.disabled = false; btn.textContent = '用 Cookie 登录'; }
+};
+
+function showCookieFallback() {
+  document.querySelector('.tab[data-pane="cookie"]').click();
+  toast('已为你切到「粘贴 Cookie」，这条路更稳', false);
+}
+
+/* ===================== 登录成功 ===================== */
+function onLoggedIn(profile, msg) {
+  S.profile = profile || {};
+  toast(msg || '登录成功');
+  $('cardLogin').style.display = 'none';
+  $('cardCollect').style.display = '';
+  setStep(2);
+  renderUser();
+  if (S.data) showResult();
+  $('cardCollect').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function renderUser() {
+  const p = S.profile || {};
+  const name = p.name || '同学';
+  $('userName').textContent = name + (p.roleName && p.roleName !== '学生' ? '（' + p.roleName + '）' : '');
+  const bits = [];
+  if (p.school) bits.push(p.school);
+  if (p.grade || p.clazz) bits.push([p.grade, p.clazz].filter(Boolean).join(' '));
+  if (p.loginName) bits.push('账号 ' + p.loginName);
+  $('userMeta').textContent = bits.join(' · ') || '已登录';
+  const av = $('avatar');
+  if (p.avatar) { av.innerHTML = '<img src="' + esc(p.avatar) + '" alt="" onerror="this.remove()" />'; }
+  else { av.textContent = name.slice(0, 1); }
+}
+
+/* ===================== 抓取（SSE） ===================== */
+$('btnCollect').onclick = () => startCollect(false);
+$('btnSkip').onclick = () => { if (S.data) showResult(); else startCollect(false); };
+$('btnRefresh').onclick = () => { $('cardResult').style.display = 'none'; $('cardCollect').style.display = ''; setStep(2); startCollect(true); };
+
+function logLine(text, cls) {
+  const box = $('log');
+  const div = document.createElement('div');
+  if (cls) div.className = cls;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function startCollect(force) {
+  if (S.collecting) return toast('正在读取中，请稍等…', true);
+  $('cardCollect').style.display = '';
+  S.collecting = true;
+  $('log').innerHTML = '';
+  $('bar').style.width = '0%';
+  const btns = [$('btnCollect'), $('btnSkip')];
+  btns.forEach((b) => (b.disabled = true));
+  $('btnCollect').textContent = '读取中…';
+
+  const params = new URLSearchParams({
+    sid: S.sid,
+    limit: $('scopeLimit').value,
+    details: $('scopeDetail').value,
+    errors: $('scopeDetail').value,
+    workers: $('scopeSpeed').value,
+    refresh: force ? '1' : '0',
+  });
+  const es = new EventSource('/api/collect/stream?' + params.toString());
+  let total = 0;
+
+  es.onmessage = (ev) => {
+    let msg;
+    try { msg = JSON.parse(ev.data); } catch (e) { return; }
+    if (msg.stage === 'error') {
+      logLine('✗ ' + (msg.message || '出错了'), 'err');
+      if (msg.detail) console.warn(msg.detail);
+      toast(msg.message || '读取失败', true);
+      finish();
+      es.close();
+      return;
+    }
+    if (msg.total) {
+      total = msg.total;
+      const pct = Math.min(99, Math.round((msg.current || 0) / total * 100));
+      $('bar').style.width = pct + '%';
+    }
+    if (msg.stage === 'done') {
+      $('bar').style.width = '100%';
+      logLine('✓ ' + (msg.message || '读取完成'), 'ok');
+      if (msg.summary) {
+        const secs = msg.summary.seconds ? '，用时 ' + msg.summary.seconds + ' 秒' : '';
+        logLine('  共 ' + msg.summary.exams + ' 场考试、' + msg.summary.homeworks + ' 条作业' + secs);
+      }
+      finish();
+      es.close();
+      loadData();
+      return;
+    }
+    logLine('· ' + msg.message);
+  };
+  es.onerror = () => {
+    es.close();
+    if (S.collecting) {
+      logLine('✗ 与本地服务的连接中断了，请确认黑色命令行窗口还开着', 'err');
+      toast('连接中断，请重试', true);
+      finish();
+    }
+  };
+
+  function finish() {
+    S.collecting = false;
+    btns.forEach((b) => (b.disabled = false));
+    $('btnCollect').textContent = '🚀 开始读取';
+  }
+}
+
+async function loadData() {
+  try {
+    const res = await api('/api/session?sid=' + encodeURIComponent(S.sid));
+    if (!res.ok) throw new Error(res.message || '读取失败');
+    const data = await api('/api/data?sid=' + encodeURIComponent(S.sid));
+    S.data = data.data;
+    showResult();
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+/* ===================== 渲染：把所有抓到的数据平铺出来 ===================== */
+function showResult() {
+  if (!S.data) return;
+  setStep(3);
+  $('cardCollect').style.display = 'none';
+  $('cardResult').style.display = '';
+  renderUser();
+  renderStats();
+  renderStudentCard();
+  renderExams();
+  renderHomeworks();
+  $('cardResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderStats() {
+  const d = S.data || {};
+  const exams = d.exams || [];
+  const scored = exams.filter((e) => e.total && e.total.fullScore);
+  const latest = scored[0];
+  const allSubjects = {};
+  exams.forEach((e) => (e.subjects || []).forEach((s) => {
+    if (!s.subject) return;
+    allSubjects[s.subject] = (allSubjects[s.subject] || 0) + 1;
+  }));
+  let errCount = 0;
+  const errSet = {};
+  exams.forEach((e) => (e.papers || []).forEach((p) => {
+    (p.errors || []).forEach((x) => {
+      errCount += 1;
+      const key = (x.content || '') + '|' + (x.number || '');
+      errSet[key] = true;
+    });
+  }));
+  const cards = [
+    { k: '考试场次', v: exams.length, u: '场' },
+    { k: '科目数', v: Object.keys(allSubjects).length, u: '科' },
+    { k: '错题条数', v: errCount, u: '条' },
+    { k: '作业', v: (d.homeworks || []).length, u: '条' },
+    { k: '最近一次得分率', v: latest ? fmt(latest.total.scoreRate, 1) : '—', u: latest ? '%' : '' },
+    { k: '数据读取时间', v: (d.collectedAt || '').slice(5, 16), u: '' },
+  ];
+  $('stats').innerHTML = cards.map((c) =>
+    '<div class="stat"><div class="k">' + esc(c.k) + '</div><div class="v">' + esc(c.v) +
+    (c.u ? '<small>' + esc(c.u) + '</small>' : '') + '</div></div>').join('');
+}
+
+function renderStudentCard() {
+  const p = S.profile || {};
+  const pairs = [
+    ['姓名', p.name], ['身份', p.roleName], ['学校', p.school],
+    ['年级', p.grade], ['班级', p.clazz], ['登录账号', p.loginName],
+    ['准考证号', p.code], ['用户 ID', p.userId],
+  ].filter((x) => x[1]);
+  if (!pairs.length) { $('studentCard').innerHTML = ''; return; }
+  $('studentCard').innerHTML =
+    '<div class="kv">' + pairs.map((x) =>
+      '<div class="kv-item"><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>').join('') + '</div>';
+}
+
+/* 考试：每场一个可展开的块，默认展开最近一场，其余折叠 */
+function renderExams() {
+  const exams = S.data.exams || [];
+  const box = $('examList');
+  if (!exams.length) {
+    box.innerHTML = '<div class="empty">这个账号下没有查到考试记录。<br /><small>可能是还没有成绩，或者学校还没有发布。</small></div>';
+    $('examCount').textContent = '0';
+    return;
+  }
+  $('examCount').textContent = String(exams.length);
+  box.innerHTML = exams.map((e, i) => examBlock(e, i, i === 0)).join('');
+  box.querySelectorAll('details.exam').forEach((el) => {
+    const i = Number(el.dataset.i);
+    el.addEventListener('toggle', () => {
+      if (el.open && !el.dataset.filled) fillExamDetail(el, exams[i]);
+    });
+  });
+  const first = box.querySelector('details.exam');
+  if (first) fillExamDetail(first, exams[0]);
+}
+
+function examBlock(exam, index, open) {
+  const t = exam.total || {};
+  const r = exam.rank || {};
+  const cls = t.classRank || r.classRank || '';
+  const grade = t.gradeRank || r.gradeRank || '';
+  const rate = Number(t.scoreRate) || 0;
+  const badge = t.fullScore ? (rate >= 85 ? 'b-ok' : rate >= 60 ? 'b-warn' : 'b-bad') : '';
+  return '<details class="exam" data-i="' + index + '"' + (open ? ' open' : '') + '>' +
+    '<summary><span class="ex-name">' + esc(exam.examName || '未命名考试') + '</span>' +
+    '<span class="ex-time">' + esc((exam.examTime || '').replace('T', ' ').slice(0, 16)) + '</span>' +
+    (t.fullScore ? '<span class="score-chip">总分 ' + fmt(t.score) + ' / ' + fmt(t.fullScore) +
+      (badge ? ' · <span class="badge ' + badge + '">' + fmt(rate, 1) + '%</span>' : '') + '</span>' : '') +
+    (cls ? '<span class="score-chip">班排 ' + esc(cls) + '</span>' : '') +
+    (grade ? '<span class="score-chip">年排 ' + esc(grade) + '</span>' : '') +
+    (r.totalNum ? '<span class="score-chip">参考 ' + esc(r.totalNum) + ' 人</span>' : '') +
+    '<span class="chev">▾</span></summary><div class="exam-body"></div></details>';
+}
+
+function fillExamDetail(el, exam) {
+  if (!exam) return;
+  el.dataset.filled = '1';
+  const body = el.querySelector('.exam-body');
+  const subjects = exam.subjects || [];
+  const papers = exam.papers || [];
+  let html = '';
+
+  if (exam.error) {
+    html += '<div class="warn-line">⚠️ 这场考试读取失败：' + esc(exam.error) + '</div>';
+  }
+
+  if (subjects.length) {
+    html += '<table class="mini"><thead><tr><th>科目</th><th class="num">得分</th><th class="num">满分</th>' +
+      '<th class="num">得分率</th><th class="num">班排</th><th class="num">年排</th><th class="num">题目数</th></tr></thead><tbody>';
+    subjects.forEach((s) => {
+      const paper = papers.find((p) => p.subjectId === s.subjectId) || {};
+      const topics = (paper.topics || []).length;
+      const rate = Number(s.scoreRate) || 0;
+      html += '<tr><td>' + esc(s.subject) + '</td><td class="num">' + fmt(s.score) + '</td>' +
+        '<td class="num">' + fmt(s.fullScore) + '</td><td class="num">' + (s.fullScore ? fmt(rate, 1) + '%' : '—') + '</td>' +
+        '<td class="num">' + (s.classRank || '—') + '</td><td class="num">' + (s.gradeRank || '—') + '</td>' +
+        '<td class="num">' + (topics || '—') + '</td></tr>';
+    });
+    if (exam.total && exam.total.fullScore) {
+      html += '<tr class="sum"><td>总分</td><td class="num">' + fmt(exam.total.score) + '</td>' +
+        '<td class="num">' + fmt(exam.total.fullScore) + '</td>' +
+        '<td class="num">' + fmt(exam.total.scoreRate, 1) + '%</td>' +
+        '<td class="num">' + ((exam.total.classRank || (exam.rank || {}).classRank) || '—') + '</td>' +
+        '<td class="num">' + ((exam.total.gradeRank || (exam.rank || {}).gradeRank) || '—') + '</td><td class="num"></td></tr>';
+    }
+    html += '</tbody></table>';
+  }
+
+  // 题目得分明细
+  const withTopics = papers.filter((p) => (p.topics || []).length);
+  if (withTopics.length) {
+    html += '<h4>题目得分明细</h4>';
+    withTopics.forEach((p) => {
+      html += '<div class="topic-group"><div class="tg-title">' + esc(p.subject || '') + '</div><div class="chips">';
+      (p.topics || []).forEach((tp) => {
+        const full = Number(tp.fullScore) || 0;
+        const got = Number(tp.score) || 0;
+        const st = full ? (got >= full ? 'ok' : got > 0 ? 'part' : 'zero') : '';
+        // 同一道题被批改过多次 = 老师在这处反复扣过分，标出来
+        const marks = (tp.subTopics || []).reduce((n, s) => n + ((s.markingRecords || []).length), 0);
+        const mtitle = marks ? ' · 批改 ' + marks + ' 次' : '';
+        html += '<span class="topic" title="' + esc((tp.title || '') + mtitle) + '">' +
+          '<i class="' + st + '"></i>' + esc(tp.title || '题') + ' <b>' + fmt(got) + '</b>/' + fmt(full) +
+          (marks > 1 ? ' <small style="color:#b32525">改' + marks + '</small>' : '') + '</span>';
+      });
+      html += '</div></div>';
+    });
+  }
+
+  // 原卷 / 答题卡（学生的过程本身）
+  const withImages = papers.filter((p) => (p.images || []).length);
+  if (withImages.length) {
+    html += '<h4>原卷 / 答题卡</h4>';
+    withImages.forEach((p) => {
+      html += '<div class="topic-group"><div class="tg-title">' + esc(p.subject || '') +
+        ' <small style="color:#7a89a8">' + (p.images || []).length + ' 张</small></div><div class="chips">';
+      (p.images || []).forEach((u, i) => {
+        html += '<a class="topic" href="' + esc(u) + '" target="_blank" rel="noreferrer">' +
+          '📄 第 ' + (i + 1) + ' 页</a>';
+      });
+      html += '</div></div>';
+    });
+  }
+
+  // 错题
+  const errs = [];
+  papers.forEach((p) => (p.errors || []).forEach((x) => errs.push(x)));
+  if (errs.length) {
+    html += '<h4>错题（' + errs.length + ' 条）</h4>';
+    html += errs.map((x) => errorItem(x)).join('');
+  } else if (exam.papers && !withTopics.length) {
+    html += '<div class="empty" style="padding:16px 0">这场考试没有题目明细（学校未开放，或需要老师先发布解析）。</div>';
+  }
+  body.innerHTML = html || '<div class="empty" style="padding:16px 0">这场考试没有更多数据。</div>';
+}
+
+function errorItem(x) {
+  return '<div class="err-item">' +
+    '<div class="q"><b>' + esc(x.subject || '') + ' ' + esc(x.number || '') + '</b>' +
+    ' · 得分 ' + fmt(x.score) + '/' + fmt(x.fullScore) +
+    (x.classScoreRate ? ' · 班级得分率 ' + fmt(x.classScoreRate, 1) + '%' : '') +
+    (x.difficulty ? ' · 难度 ' + fmt(x.difficulty) : '') + '</div>' +
+    (x.content ? '<div>题目：' + esc(x.content).slice(0, 600) + '</div>' : '') +
+    (x.answer ? '<div>你的答案：' + esc(x.answer).slice(0, 300) + '</div>' : '') +
+    (x.standardAnswer ? '<div class="a">正确答案：' + esc(x.standardAnswer).slice(0, 300) + '</div>' : '') +
+    (x.analysis ? '<div class="x">解析：' + esc(x.analysis).slice(0, 700) + '</div>' : '') +
+    '</div>';
+}
+
+/* 作业 */
+function renderHomeworks() {
+  const list = S.data.homeworks || [];
+  $('hwCount').textContent = String(list.length);
+  if (!list.length) {
+    $('homeworkList').innerHTML = '<div class="empty">没有查到作业记录。</div>';
+    return;
+  }
+  list.sort((a, b) => String(b.publishTime || '').localeCompare(String(a.publishTime || '')));
+  $('homeworkList').innerHTML = '<div class="table-wrap"><table><thead><tr>' +
+    '<th>作业</th><th>科目</th><th>发布时间</th><th>得分</th><th>满分</th>' +
+    '<th>得分率</th><th>题目数</th><th>答对</th><th>答错</th></tr></thead><tbody>' +
+    list.map((h) => {
+      const subs = h.subjects || [];
+      const topics = h.topics || [];
+      if (!subs.length) {
+        return '<tr><td>' + esc(h.title || '') + '</td><td>—</td><td>' +
+          esc(h.publishTime || '') + '</td><td>—</td><td>—</td><td>—</td><td>' +
+          topics.length + '</td><td>—</td><td>—</td></tr>';
+      }
+      return subs.map((s, i) => {
+        const mine = topics.filter((t) => t.subject === s.subject);
+        const right = mine.filter((t) => t.correct === true).length;
+        const wrong = mine.filter((t) => t.correct === false).length;
+        const pct = s.fullScore ? Math.round(s.score / s.fullScore * 1000) / 10 : '';
+        return '<tr>' +
+          (i === 0 ? '<td>' + esc(h.title || '') + '</td>' : '<td></td>') +
+          '<td>' + esc(s.subject || '') + '</td>' +
+          '<td>' + (i === 0 ? esc(h.publishTime || '') : '') + '</td>' +
+          '<td>' + fmt(s.score) + '</td><td>' + fmt(s.fullScore) + '</td>' +
+          '<td>' + pct + '</td><td>' + mine.length + '</td>' +
+          '<td>' + right + '</td><td>' + wrong + '</td></tr>';
+      }).join('');
+    }).join('') +
+    '</tbody></table></div>';
+}
+
+/* ===================== 导出 / 退出 ===================== */
+function download(fmt) {
+  if (!S.data) return toast('还没有数据，请先读取', true);
+  const a = document.createElement('a');
+  a.href = '/api/download?sid=' + encodeURIComponent(S.sid) + '&format=' + fmt;
+  a.download = '';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('正在下载，请稍候…');
+}
+$('btnXlsx').onclick = () => download('xlsx');
+$('btnCsv').onclick = () => download('csv');
+$('btnJson').onclick = () => download('json');
+
+/* 退回第一步：清掉本地会话和浏览器里的 sid Cookie，回到登录卡片。
+   智学网那边的登录态能不能复用不用管，反正重新登录一次最省事。 */
+async function backToLogin(msg) {
+  try { await api('/api/logout', { sid: S.sid }); } catch (e) { /* ignore */ }
+  S.sid = ''; S.data = null; S.profile = null;
+  $('cardResult').style.display = 'none';
+  $('cardCollect').style.display = 'none';
+  $('cardLogin').style.display = '';
+  $('password').value = '';
+  $('cookieBox').value = '';
+  $('log').innerHTML = '<div>等待开始…</div>';
+  $('bar').style.width = '0%';
+  setStep(1);
+  if (msg) toast(msg);
+  $('cardLogin').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+$('btnBackLogin').onclick = () => backToLogin('已退回第一步，请重新登录');
+$('btnLogout').onclick = () => backToLogin('已退出，数据已从内存清除');
+
+/* ===================== 启动 ===================== */
+(async function init() {
+  setStep(1);
+  try {
+    const health = await api('/api/health');
+    console.log(health.app + ' ' + health.version);
+  } catch (e) {
+    toast('本地服务未就绪', true);
+    return;
+  }
+
+  // 一打开就问：我之前是不是已经登录过？（刷新页面不该掉登录）
+  try {
+    const st = await api('/api/status');
+    if (st.loggedIn && st.profile) {
+      S.sid = st.sid || '';
+      // 会话可能早就失效了（智学网那边几小时就不认了），
+      // 先探一下服务端还认不认这个 sid，不认就直接回第一步，
+      // 否则会卡在第二步：进不去登录页，也读不到数据。
+      let alive = false;
+      try {
+        await api('/api/session?sid=' + encodeURIComponent(S.sid));
+        alive = true;   // /api/session 通了就说明会话还在
+      } catch (e) {
+        alive = false;  // no_session → 已失效
+      }
+      if (alive) {
+        onLoggedIn(st.profile, '欢迎回来');
+        if (st.hasData) {
+          try {
+            const d = await api('/api/data');
+            S.data = d.data;
+            showResult();
+          } catch (e) { /* 数据可能已清空，忽略 */ }
+        }
+        return;
+      }
+      await backToLogin('上次的登录已经失效，请重新登录');
+      return;
+    }
+  } catch (e) { /* 忽略 */ }
+
+  autoCapture();
+})();
+
+</script>
+</body>
+</html>
