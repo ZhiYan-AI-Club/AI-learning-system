@@ -7,3 +7,6 @@
 __pycache__/
 *.pyc
 *.pyo
+
+# 离线网页测试生成的本地临时浏览器配置
+/.lab-chrome-*/
