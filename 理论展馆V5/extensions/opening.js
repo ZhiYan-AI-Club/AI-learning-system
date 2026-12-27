@@ -1,0 +1,21 @@
+(()=>{
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],put=(id,t)=>$(id).textContent=t;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ function tabs(sel,cb,start=0){const bs=all(sel);function change(i){bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));cb(i)}bs.forEach((b,i)=>b.onclick=()=>change(i));change(start)}
+ function add(parent,text){const el=document.createElement('button');el.type='button';el.textContent=text;$(parent).append(el);return el}
+ function move(el){if(!reduce.matches)el.animate([{opacity:.12,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:440,easing:'ease-out'})}
+ tabs('.op-pages button',i=>{all('.op-page').forEach((e,j)=>{e.style.setProperty('--depth',(i-j+3)%3);e.style.zIndex=3-(i-j+3)%3;e.setAttribute('aria-hidden',String(i!==j));if(i===j&&!reduce.matches)e.animate([{translate:'-14px -10px',rotate:'-3deg'},{translate:'0 0',rotate:'0deg'}],{duration:420,easing:'ease-out'})});put('.op-note',['“原来还要先看分母。”','“这回我知道最后要验根了。”','“我都算了两遍了。”'][i])},2);
+ const growth=TheoryHallLogic.GROWTH_DIRECTIONS;
+ growth.forEach(g=>add('#op-directions',g.name));
+ tabs('#op-directions button',i=>{put('#op-count','0'+(i+1)+'　/　07');put('#op-growth-title',growth[i].name);put('#op-growth-copy',['你知道了分母为什么不能是零，也知道去分母之后可能出现增根。','以前总要对着例题才能做完。今天你合上书，自己完成了推导和验根。','换成一道路程题，你也会先问：“算出的时间在实际情境里有意义吗？”','以前十次有一半忘记验根。最近几组难度相近的题，你每次都记得检查。','你终于能说清楚：“我会验根，但没人提醒时，我常想不到要做这一步。”','你把题型打乱，隔几天再做，根据结果决定还要不要继续练。','几次难度相近的测验里，你因为遗漏条件丢的分都变少了。'][i]);put('#op-growth-more',growth[i].question);move($('.op-growth article'))});
+ const students=[['小宁','“方法我会，去分母时把右边漏乘了。”','再算一页之前，先试试逐项对照等式两边。'],['阿远','“公式都背过了，看到这道题就是想不到。”','如果拿掉章节标题，还能自己选出方法吗？'],['小禾','“分开做我都会。把函数和方程放在一起，我就乱了。”','试着画出两个条件的关系，看看从哪一步起接不上。'],['方方','“分母为什么不能是零？”','直接做十道题，也许不如先弄懂除法的含义。'],['小林','“这几道我上周已经做过了。”','他想换一道陌生题，看看原来的方法能不能用。']];
+ for(let i=0;i<40;i++){const j=[2,13,17,27,38].indexOf(i);if(j===-1){const seat=document.createElement('i');seat.setAttribute('aria-hidden','true');$('#op-seats').append(seat)}else add('#op-seats',students[j][0])}
+ tabs('#op-seats button',i=>{const [n,t,a]=students[i];put('#op-student',n);put('#op-confession',t);put('#op-class-idea',a);move($('.op-class article'))});
+  const data=[['一天','40 份作业。','批完最后一本，还能记得第一本上那行被擦掉的算式吗？'],['一个学期','如果找出这几页，\n只要几秒钟呢？','你记得做过一道很像的题。可它在哪一本、哪一章？当时做对了吗？'],['假如 AI 能帮你翻一翻','找到了。三页，隔了三个月。','在你同意提供的材料里，按“分母不能为零”这条线索找，不限章节，也不限对错。'],['回看原卷','先看那个对勾。','九月的函数题，你写了 x ≠ 2。十一月的方程，你却把 2 当成了答案。']];
+ const fileBox=$('#op-files');for(let i=0;i<40;i++){let e=document.createElement('i');e.textContent=['09 / 12　函数　✓','10 / 18　订正','11 / 21　方程　×'][i]||`${9+i%4} 月　${i+1}`;fileBox.append(e)}
+ const stream=$('#op-stream'),stage=$('.op-stage');let last=-1,queued=false;
+ function update(){queued=false;const r=stream.getBoundingClientRect(),h=stage.offsetHeight;if(r.bottom<0||r.top>innerHeight)return;const t=Math.min(1,Math.max(0,(65-r.top)/Math.max(1,r.height-h))),step=Math.min(3,Math.floor(t*4));if(step===last)return;last=step;stage.dataset.phase=step;['#op-stage-label','#op-stage-title','#op-stage-explain'].forEach((id,j)=>put(id,data[step][j]));move($('.op-stage-copy'));[...fileBox.children].forEach((e,i)=>{const x=i%8,y=Math.floor(i/8),hot=i<3&&step>1;e.style.setProperty('--x',hot?`${(i-1)*29+50}%`:`${(x+.5)*12.5}%`);e.style.setProperty('--y',hot?`${50+(i-1)*6}%`:`${(y+.5)*20}%`);e.style.setProperty('--r',`${hot?(i-1)*6:step===1?((i*71)%31)-15:0}deg`);e.style.setProperty('--d',`${(i%8)*24}ms`);e.classList.toggle('hot',hot)})}
+ function queue(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);update();
+ tabs('.op-ai>.op-modes button',i=>{put('#op-query',i?'“我把三次作业放在一起了。帮我找出什么时候做对、什么时候做错，先别替我下结论。”':'“这道方程怎么解？能给我讲一下吗？”');put('#op-reply',i?'“9 月求定义域时你排除了 2，10 月订正时也写了验根。这次我没看到。前两次有人提醒吗？你这次有没有在草稿上验算？”':'“先去分母，得到 x = 2。代回原式，分母为零，所以无解。”');move($('.op-chat'))});
+ tabs('#op-roles button',i=>{put('#op-role-copy',['请它指出原卷中具体的一步。比如，“最后一行写了 x = 2”。先看它读对了没有。','请它翻出曾经遇到过相同限制的题。它能找回你提供的记录，找不回当时没写下来的想法。','请它同时找出做对和做错的例子。你会看到，题型变了，分母不能为零的条件还在。','请它提出不止一种可能：你没想起要验根，还是那天铃响了，根本没来得及写？','告诉它：“我在草稿纸上验过了。”它就该撤回“你没检查”的说法，再和你一起核对代入的过程。'][i]);move($('#op-role-copy'))});
+})();

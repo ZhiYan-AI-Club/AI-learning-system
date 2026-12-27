@@ -1,0 +1,67 @@
+Trying to load the allocator multiple times. This is *not* supported.
+[50728:843230:1227/130359.501755:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130359.505221:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130359.518998:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130359.519194:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130359.520548:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130359.520701:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130403.237894:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130403.238014:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130403.335326:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130403.335437:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130403.412585:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130403.412720:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130403.531575:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130403.531737:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130403.702145:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130403.702312:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130403.854411:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130403.854603:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843230:1227/130403.998844:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[50728:843272:1227/130403.999047:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[50784:844025:1227/130417.384638:VERBOSE1:chrome/updater/updater.cc:380] Version: 160.0.8193.0, opt, ARM_64, command line: /Users/apple/Library/Application Support/Google/GoogleUpdater/160.0.8193.0/GoogleUpdater.app/Contents/MacOS/GoogleUpdater --wake-all --enable-logging --vmodule=*/components/update_client/*=2,*/chrome/enterprise_companion/*=2,*/chrome/updater/*=2
+[50784:844025:1227/130417.386482:VERBOSE1:chrome/updater/updater.cc:383] OS version: 26.2.0, arch: arm64, System uptime (seconds): 41333, parent pid: 50724
+[50784:844025:1227/130417.391430:VERBOSE1:chrome/updater/updater.cc:388] Available disk space in install directory (/Users/apple/Library/Application Support/Google/GoogleUpdater): 37810384896B (35.214GiB) / 494384795648B (460.432GiB)
+[50784:844025:1227/130417.391518:VERBOSE1:chrome/updater/updater.cc:392] Available disk space in temporary directory (/var/folders/vn/3w8s4jqn5yvcp3pnm5kphxz80000gp/T/): 37810384896B (35.214GiB) / 494384795648B (460.432GiB)
+[50784:844025:1227/130417.391817:VERBOSE2:chrome/updater/event_history.cc:266] Emitted a UPDATER_PROCESS START event to the history log
+[50786:844029:1227/130417.409004:VERBOSE1:chrome/updater/updater.cc:380] Version: 160.0.8193.0, opt, ARM_64, command line: /Users/apple/Library/Application Support/Google/GoogleUpdater/160.0.8193.0/GoogleUpdater.app/Contents/MacOS/GoogleUpdater --crash-handler --database=/Users/apple/Library/Application Support/Google/GoogleUpdater/160.0.8193.0/Crashpad --url=https://clients2.google.com/cr/report --annotation=prod=Update4 --annotation=ver=160.0.8193.0 --attachment=/Users/apple/Library/Application Support/Google/GoogleUpdater/updater.log --attachment=/Users/apple/Library/Application Support/Google/GoogleUpdater/updater_history.jsonl --handshake-fd=6 --enable-logging --vmodule=*/components/update_client/*=2,*/chrome/enterprise_companion/*=2,*/chrome/updater/*=2
+[50786:844029:1227/130417.410966:VERBOSE1:chrome/updater/updater.cc:383] OS version: 26.2.0, arch: arm64, System uptime (seconds): 41333, parent pid: 1
+[50786:844029:1227/130417.415236:VERBOSE1:chrome/updater/updater.cc:388] Available disk space in install directory (/Users/apple/Library/Application Support/Google/GoogleUpdater): 37810380800B (35.214GiB) / 494384795648B (460.432GiB)
+[50786:844029:1227/130417.415269:VERBOSE1:chrome/updater/updater.cc:392] Available disk space in temporary directory (/var/folders/vn/3w8s4jqn5yvcp3pnm5kphxz80000gp/T/): 37810380800B (35.214GiB) / 494384795648B (460.432GiB)
+[50786:844029:1227/130417.415399:VERBOSE2:chrome/updater/event_history.cc:266] Emitted a UPDATER_PROCESS START event to the history log
+[50784:844025:1227/130417.416175:VERBOSE1:chrome/updater/crash_reporter.cc:121] Crash handler launched and ready.
+[50784:844025:1227/130417.418473:VERBOSE1:chrome/updater/crash_client.cc:109] Found 0 completed crash reports
+[50784:844025:1227/130417.418696:VERBOSE1:chrome/updater/crash_client.cc:132] Found 0 pending crash reports
+[50784:844025:1227/130417.418850:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:146] open /Users/apple/Library/Application Support/Google/RLZ/Crashpad/settings.dat: No such file or directory (2)
+[50784:844025:1227/130417.418933:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:146] open /Users/apple/Library/Application Support/Google/Chrome-headless/Crashpad/settings.dat: No such file or directory (2)
+[50784:844025:1227/130417.418963:VERBOSE1:chrome/updater/updater.cc:107] Crash reporting initialized.
+[50784:844037:1227/130417.419485:VERBOSE1:chrome/updater/app/app_wakeall.cc:58] Launching `/Users/apple/Library/Application Support/Google/GoogleUpdater/160.0.8193.0/GoogleUpdater.app/Contents/MacOS/GoogleUpdater --wake`
+[50787:844043:1227/130417.437473:VERBOSE1:chrome/updater/updater.cc:380] Version: 160.0.8193.0, opt, ARM_64, command line: /Users/apple/Library/Application Support/Google/GoogleUpdater/160.0.8193.0/GoogleUpdater.app/Contents/MacOS/GoogleUpdater --wake --enable-logging --vmodule=*/components/update_client/*=2,*/chrome/enterprise_companion/*=2,*/chrome/updater/*=2
+[50787:844043:1227/130417.438468:VERBOSE1:chrome/updater/updater.cc:383] OS version: 26.2.0, arch: arm64, System uptime (seconds): 41333, parent pid: 50784
+[50787:844043:1227/130417.444023:VERBOSE1:chrome/updater/updater.cc:388] Available disk space in install directory (/Users/apple/Library/Application Support/Google/GoogleUpdater): 37810376704B (35.214GiB) / 494384795648B (460.432GiB)
+[50787:844043:1227/130417.444056:VERBOSE1:chrome/updater/updater.cc:392] Available disk space in temporary directory (/var/folders/vn/3w8s4jqn5yvcp3pnm5kphxz80000gp/T/): 37810376704B (35.214GiB) / 494384795648B (460.432GiB)
+[50787:844043:1227/130417.444258:VERBOSE2:chrome/updater/event_history.cc:266] Emitted a UPDATER_PROCESS START event to the history log
+[50789:844047:1227/130417.464459:VERBOSE1:chrome/updater/updater.cc:380] Version: 160.0.8193.0, opt, ARM_64, command line: /Users/apple/Library/Application Support/Google/GoogleUpdater/160.0.8193.0/GoogleUpdater.app/Contents/MacOS/GoogleUpdater --crash-handler --database=/Users/apple/Library/Application Support/Google/GoogleUpdater/160.0.8193.0/Crashpad --url=https://clients2.google.com/cr/report --annotation=prod=Update4 --annotation=ver=160.0.8193.0 --attachment=/Users/apple/Library/Application Support/Google/GoogleUpdater/updater.log --attachment=/Users/apple/Library/Application Support/Google/GoogleUpdater/updater_history.jsonl --handshake-fd=6 --enable-logging --vmodule=*/components/update_client/*=2,*/chrome/enterprise_companion/*=2,*/chrome/updater/*=2
+[50789:844047:1227/130417.465610:VERBOSE1:chrome/updater/updater.cc:383] OS version: 26.2.0, arch: arm64, System uptime (seconds): 41333, parent pid: 1
+[50789:844047:1227/130417.470371:VERBOSE1:chrome/updater/updater.cc:388] Available disk space in install directory (/Users/apple/Library/Application Support/Google/GoogleUpdater): 37810372608B (35.214GiB) / 494384795648B (460.432GiB)
+[50789:844047:1227/130417.470410:VERBOSE1:chrome/updater/updater.cc:392] Available disk space in temporary directory (/var/folders/vn/3w8s4jqn5yvcp3pnm5kphxz80000gp/T/): 37810372608B (35.214GiB) / 494384795648B (460.432GiB)
+[50789:844047:1227/130417.470552:VERBOSE2:chrome/updater/event_history.cc:266] Emitted a UPDATER_PROCESS START event to the history log
+[50787:844043:1227/130417.471302:VERBOSE1:chrome/updater/crash_reporter.cc:121] Crash handler launched and ready.
+[50787:844043:1227/130417.472675:VERBOSE1:chrome/updater/crash_client.cc:109] Found 0 completed crash reports
+[50787:844043:1227/130417.472847:VERBOSE1:chrome/updater/crash_client.cc:132] Found 0 pending crash reports
+[50787:844043:1227/130417.473216:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:146] open /Users/apple/Library/Application Support/Google/RLZ/Crashpad/settings.dat: No such file or directory (2)
+[50787:844043:1227/130417.474788:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:146] open /Users/apple/Library/Application Support/Google/Chrome-headless/Crashpad/settings.dat: No such file or directory (2)
+[50787:844043:1227/130417.474980:VERBOSE1:chrome/updater/updater.cc:107] Crash reporting initialized.
+[50787:844043:1227/130417.476424:VERBOSE1:chrome/updater/ipc/update_service_internal_proxy_mojo.cc:64] Run
+[50787:844043:1227/130435.888068:VERBOSE1:chrome/updater/app/app.cc:52] Shutdown: 0
+[50787:844043:1227/130435.889961:VERBOSE2:chrome/updater/event_history.cc:266] Emitted a UPDATER_PROCESS END event to the history log
+[50787:844043:1227/130435.890053:VERBOSE1:chrome/updater/updater.cc:425] UpdaterMain (--wake) returned 0.
+[50784:844037:1227/130436.141477:VERBOSE1:chrome/updater/app/app_wakeall.cc:68] `/Users/apple/Library/Application Support/Google/GoogleUpdater/160.0.8193.0/GoogleUpdater.app/Contents/MacOS/GoogleUpdater --wake` exited 0
+[50784:844025:1227/130436.143538:VERBOSE1:chrome/updater/app/app.cc:52] Shutdown: 0
+[50784:844025:1227/130436.168698:VERBOSE2:chrome/updater/event_history.cc:266] Emitted a UPDATER_PROCESS END event to the history log
+[50784:844025:1227/130436.168783:VERBOSE1:chrome/updater/updater.cc:425] UpdaterMain (--wake-all) returned 0.
+[50789:844047:1227/130445.901894:VERBOSE2:chrome/updater/event_history.cc:266] Emitted a UPDATER_PROCESS END event to the history log
+[50789:844047:1227/130445.902207:VERBOSE1:chrome/updater/updater.cc:425] UpdaterMain (--crash-handler) returned 0.
+[50786:844029:1227/130445.904002:VERBOSE2:chrome/updater/event_history.cc:266] Emitted a UPDATER_PROCESS END event to the history log
+[50786:844029:1227/130445.904081:VERBOSE1:chrome/updater/updater.cc:425] UpdaterMain (--crash-handler) returned 0.

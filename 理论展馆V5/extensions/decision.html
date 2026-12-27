@@ -1,0 +1,38 @@
+<section class="v5-band v5-bridge" id="bridge" data-chapter="从能力解释到学习建议">
+ <div class="v5-width"><div class="v5-intro" data-reveal><p class="v5-kicker">从看懂一道题，到看懂一个人的困难</p>
+ <h2>从“我可能卡在这里”<br>到“今晚值得练这个”</h2>{{text:12:1-2}}</div>
+ <div class="v5-split" id="diagnosis">
+  <div class="v5-notebook"><small>同一份答卷　/　你来补充一条信息</small><p>去分母后得到 <i>x = 2</i>。<br>答：<i>x = 2</i>。</p><div id="v5-evidence" role="group" aria-label="补充证据">
+   <button type="button" aria-pressed="true">只知道得分</button><button type="button" aria-pressed="false">一提醒就会验根</button><button type="button" aria-pressed="false">想到了，但代错了数</button><button type="button" aria-pressed="false">发现之前看过提示</button>
+  </div></div>
+  <div class="v5-report" aria-live="polite"><small>AI 可以先问你什么？</small><h3 id="v5-ask"></h3><p id="v5-reason"></p><p id="v5-advice"></p><button type="button" class="v5-link" data-v5-question>这条建议有道理吗？ ↗</button></div>
+ </div>
+ {{text:12:3-4}}
+ <details class="v5-challenge"><summary>一定得有这套模型，建议才会更好吗？</summary><p>未必。老师看一眼草稿也可能给出同样的建议。我们愿意拿这套办法和两种更简单的做法比一比：只看过去的成绩，或让学生自己选。三组用同样长的时间，一周后再独立做新题。如果效果一样，复杂模型还多花了时间，就该考虑简化或换掉它。</p><button type="button" class="v5-link" data-v5-question>我想质疑这个前提 ↗</button></details>
+ </div>
+</section>
+<section class="v5-band v5-time" id="reframe" data-chapter="一小时的选择"><div class="v5-width">
+ <div class="v5-intro"><p class="v5-kicker">晚自习　/　还剩一小时</p><h2>最弱的地方，<br>就该最先补吗？</h2>{{text:13:1-2}}<p>先选一件你愿意做的事。再换一个条件，看看你会不会改主意。</p></div>
+ <div id="v5-budget">
+ <div class="v5-choices" role="group" aria-label="你先选一个方向"><button type="button" data-pick="0">挑战一道综合题</button><button type="button" data-pick="1">重做几道基础题</button><button type="button" data-pick="2">对照几次作答</button></div>
+ <div id="v5-board" hidden><div class="v5-scenarios" role="group" aria-label="换个条件"><button type="button">明天考试</button><button type="button">下周竞赛</button><button type="button">基础不稳</button><button type="button">反复出错</button><button type="button">难题要练几周</button><button type="button">错因还不清楚</button></div>
+ <div class="v5-split"><div><h3 id="v5-scenario"></h3><div id="v5-allocation"></div><p class="v5-note">时间可以自己改，合计 60 分钟。条形长度代表用时，不代表收益。</p></div>
+ <div aria-live="polite"><small id="v5-first"></small><h3 id="v5-consider"></h3><p id="v5-alternative"></p><p id="v5-check"></p><button type="button" data-v5-question class="v5-link">我会这样安排，因为…… ↗</button></div></div></div></div>
+ <div class="v5-intro v5-space" data-reveal><h2>同样一小时，<br>怎么知道花得值不值？</h2>{{text:13:3-3}}</div>
+ <div class="v5-ratios"><div><small>事前 · 比较选项</small><p>学习活动的优先价值 ≈ <span class="v5-frac"><span>预期有效成长</span><span>预期投入成本</span></span></p></div><div><small>事后 · 检查结果</small><p>学习时间收益 ≈ <span class="v5-frac"><span>实际获得的有效成长</span><span>投入的总时间</span></span></p></div></div>
+ <p class="v5-aside">能独立做出一道新题，和考试多得十分，都可能是收获。它们没有统一的单位。上面两个式子用来提醒我们比较什么，不能直接算出一个人的“最优计划”。</p>
+ {{text:13:4-4}}
+ <!-- LEDGER -->
+ <p class="v5-aside">把新旧两种练法放在相同的总时间里比较。先试几题，过一周再换题，不看提示。如果改善能保持，就把时间还给别的事；如果没有，回去检查原来的解释。<button type="button" data-room="m5" class="v5-link">看六种困难对应的练法 ↗</button></p>
+ </div></section>
+<section id="agency" class="v5-band" data-chapter="把判断交回学生"><div class="v5-width">
+ <div class="v5-handoff" data-reveal>假如每天练什么、什么时候换方法，<br>都由 AI 替你决定，<br><em>越来越会学习的是谁？</em></div>
+ {{text:14:1-2}}
+ <div class="v5-transfer"><label for="v5-week">同一个月，两种走法 · 自编示例　<output id="v5-when"></output></label><input id="v5-week" type="range" min="0" max="4" value="0" step="1">
+ <div class="v5-legend"><span>AI 一直安排</span><span>逐步自己来</span></div><div id="v5-tasks"></div>
+ <div class="v5-compare" aria-live="polite"><p id="v5-left"></p><p id="v5-right"></p></div>
+ <button type="button" class="v5-link" data-v5-question>少给提示，真的会更好吗？ ↗</button></div>
+ {{text:14:3-3}}
+ <div id="v5-beyond"><h2>把数学书合上以后呢？</h2>{{text:15:1-1}}<div class="v5-scenarios"><button type="button">写作</button><button type="button">语言</button><button type="button">科学研究</button><button type="button">兴趣</button><button type="button">陌生任务</button><button type="button">长期目标</button></div><p id="v5-beyond-copy" aria-live="polite"></p></div>
+ <div class="essay-close">{{text:15:2-3}}</div>
+ </div></section>

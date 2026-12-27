@@ -1,0 +1,387 @@
+<section id="structure" data-chapter="理解学习">
+  <header class="mx-head mx-wrap">
+    <p class="mx-kicker">从一份错题统计说起</p>
+    <h2 class="mx-title" id="mx-title">十道三角函数题错了六道，<br><em>那就再练十道？</em></h2>
+    {{text:6:1-3}}
+    <div class="essay-tally" aria-label="六道错题的三种不同情况"><span>公式还没弄懂</span><span>提醒后能独立做完</span><span>漏了负号</span></div>
+    {{text:6:4-6}}
+  </header>
+  <!-- 01 · 赶车映射 -->
+  <div class="mx-band mx-band-ride">
+    <div class="mx-wrap">
+      <header class="mx-band-head">
+        <p class="mx-kicker">01　赶车</p>
+        <h3 class="mx-h3">赶火车这件小事</h3>
+        {{text:7}}
+      </header>
+
+      <div class="mx-ride" data-mx-ride>
+        <div class="mx-ride-top">
+          <p class="mx-ride-goal"><span>酒店</span><i aria-hidden="true">→</i><span>火车站</span><i aria-hidden="true">→</i><span>07:20</span></p>
+          <button type="button" class="mx-flip" data-mx-flip aria-pressed="false"><span data-mx-flip-travel>把站牌翻到学习这一面</span><span data-mx-flip-study hidden>翻回赶车这一面</span></button>
+        </div>
+
+        <div class="mx-rail" data-mx-rail role="group" aria-label="选择一个赶车环节">
+          <span class="mx-rail-line" aria-hidden="true"></span>
+          <button type="button" class="mx-stop mx-is-active" data-mx-stop="0" aria-pressed="true"><i class="mx-stop-no">1</i><span class="mx-stop-label" data-mx-stop-travel>车站在哪</span><span class="mx-stop-label" data-mx-stop-study hidden>记得知识</span></button>
+          <button type="button" class="mx-stop" data-mx-stop="1" aria-pressed="false"><i class="mx-stop-no">2</i><span class="mx-stop-label" data-mx-stop-travel>有哪些车</span><span class="mx-stop-label" data-mx-stop-study hidden>知道方法</span></button>
+          <button type="button" class="mx-stop" data-mx-stop="2" aria-pressed="false"><i class="mx-stop-no">3</i><span class="mx-stop-label" data-mx-stop-travel>看懂地图</span><span class="mx-stop-label" data-mx-stop-study hidden>读懂情境</span></button>
+          <button type="button" class="mx-stop" data-mx-stop="3" aria-pressed="false"><i class="mx-stop-no">4</i><span class="mx-stop-label" data-mx-stop-travel>选哪条路</span><span class="mx-stop-label" data-mx-stop-study hidden>选择与组织</span></button>
+          <button type="button" class="mx-stop" data-mx-stop="4" aria-pressed="false"><i class="mx-stop-no">5</i><span class="mx-stop-label" data-mx-stop-travel>真的去走</span><span class="mx-stop-label" data-mx-stop-study hidden>执行与推理</span></button>
+          <button type="button" class="mx-stop" data-mx-stop="5" aria-pressed="false"><i class="mx-stop-no">6</i><span class="mx-stop-label" data-mx-stop-travel>临时改道</span><span class="mx-stop-label" data-mx-stop-study hidden>监控与调整</span></button>
+        </div>
+
+        <div class="mx-ride-detail" data-mx-ride-detail aria-live="polite">
+          <div class="mx-ride-face mx-ride-face-travel">
+            <span class="mx-face-tag">赶车这一面</span>
+            <p data-mx-travel>你知道车站在城东，也知道七点二十发车。这一刻你拥有的，是关于“去哪”的知识。</p>
+          </div>
+          <div class="mx-ride-face mx-ride-face-study">
+            <span class="mx-face-tag">换成学习</span>
+            <p data-mx-study>你能背出求根公式，也记得“分母不能为零”。知识还在，但还只是一条可以想起来的东西。</p>
+          </div>
+          <p class="mx-ride-gap"><span>还差的一步</span><em data-mx-gap>真正出发时，第一件事是把它从记忆里认出来：它还在这里吗？</em></p>
+        </div>
+      </div>
+
+      <p class="mx-ride-coda">没赶上车，可能是没记住站名，可能是没看懂换乘，可能是出发太晚，也可能只是二号线临时停运。把它们都叫作“粗心”，就像把每道错题都叫作“没学会”——看不出下一次该改什么。</p>
+      <div class="mx-band-cta">
+        <button type="button" class="mx-jump" data-room="m1">进第 1 室 · 学习结构 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 · 动态知识节点：分支、回退、重组 -->
+  <div class="mx-band mx-band-loop">
+    <div class="mx-wrap">
+      <header class="mx-band-head">
+        <p class="mx-kicker">02　从知道到做到</p>
+        <h3 class="mx-h3">老师讲的时候，哪一步已经替你做了？</h3>
+        {{text:8}}
+      </header>
+
+      <div class="mx-loop" data-mx-loop>
+        <div class="mx-loop-bar">
+          <div class="mx-loop-presets" role="group" aria-label="选一种情形，看它怎样走">
+            <button type="button" class="mx-preset" data-mx-route="0" aria-pressed="true">听懂了，却做不出</button>
+            <button type="button" class="mx-preset" data-mx-route="1" aria-pressed="false">单项都会，合起来不会</button>
+            <button type="button" class="mx-preset" data-mx-route="2" aria-pressed="false">算到一半，发现不对</button>
+            <button type="button" class="mx-preset" data-mx-route="3" aria-pressed="false">这次对了，下次呢</button>
+          </div>
+          <button type="button" class="mx-replay" data-mx-replay>重走一遍 <span aria-hidden="true">↺</span></button>
+        </div>
+
+        <p class="mx-loop-status" data-mx-verdict aria-live="polite">知识还在，题意也读懂了，却卡在「识别、提取相关知识」：没有把方法从记忆里取出来。刚才老师讲的时候，这一步其实已经由他替你走完了。</p>
+
+        <div class="mx-graph" data-mx-graph>
+          <svg class="mx-graph-svg" data-mx-edges aria-hidden="true" focusable="false"></svg>
+          <ol class="mx-nodes" aria-label="学习过程的八个环节">
+            <li class="mx-node-item"><button type="button" class="mx-node" data-mx-node="0" aria-pressed="false"><span class="mx-node-no">01</span><span class="mx-node-name">已有知识与经验</span></button></li>
+            <li class="mx-node-item"><button type="button" class="mx-node" data-mx-node="1" aria-pressed="false"><span class="mx-node-no">02</span><span class="mx-node-name">读懂当前情境</span></button></li>
+            <li class="mx-node-item"><button type="button" class="mx-node" data-mx-node="2" aria-pressed="false"><span class="mx-node-no">03</span><span class="mx-node-name">识别、提取相关知识</span></button></li>
+            <li class="mx-node-item"><button type="button" class="mx-node" data-mx-node="3" aria-pressed="false"><span class="mx-node-no">04</span><span class="mx-node-name">组织、组合或重构</span></button></li>
+            <li class="mx-node-item"><button type="button" class="mx-node" data-mx-node="4" aria-pressed="false"><span class="mx-node-no">05</span><span class="mx-node-name">执行与推理</span></button></li>
+            <li class="mx-node-item"><button type="button" class="mx-node" data-mx-node="5" aria-pressed="false"><span class="mx-node-no">06</span><span class="mx-node-name">监控、检查与调整</span></button></li>
+            <li class="mx-node-item"><button type="button" class="mx-node" data-mx-node="6" aria-pressed="false"><span class="mx-node-no">07</span><span class="mx-node-name">实际表现</span></button></li>
+            <li class="mx-node-item"><button type="button" class="mx-node" data-mx-node="7" aria-pressed="false"><span class="mx-node-no">08</span><span class="mx-node-name">反馈与下一次学习</span></button></li>
+          </ol>
+        </div>
+
+        <div class="mx-node-note" data-mx-note aria-live="polite">
+          <div class="mx-node-note-head">
+            <span class="mx-node-note-no" data-mx-note-no>03</span>
+            <h4 data-mx-note-title>识别、提取相关知识</h4>
+            <p class="mx-node-note-back" data-mx-note-back>可退回 · 读懂当前情境</p>
+          </div>
+          <p class="mx-node-note-copy" data-mx-note-copy>从记忆里找到此刻用得上的一条，而不是只说得出名称。老师提示“用公式”，常常是替你完成了这一步。</p>
+        </div>
+
+        <p class="mx-loop-foot">这张图不是大脑的固定顺序。你可以停、并行、折返；<strong>分支与回退是常态，不是例外。</strong>图中的线，只是把最常被问到的那几步画了出来。</p>
+        <div class="mx-band-cta">
+          <button type="button" class="mx-jump mx-jump-light" data-room="m1">进第 1 室 · 学习结构 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 · 同分不同来源 + 镜子原则 -->
+  <div class="mx-band mx-band-score">
+    <div class="mx-wrap">
+      <header class="mx-band-head">
+        <p class="mx-kicker">03　同分，不同来源</p>
+        <h3 class="mx-h3">四份满分作业，能看出多少？</h3>
+        {{text:9}}
+      </header>
+
+      <div class="mx-sheets" data-mx-sheets>
+        <article class="mx-sheet" data-mx-sheet="0">
+          <div class="mx-sheet-front">
+            <div class="mx-sheet-head"><span class="mx-sheet-name">甲</span><span class="mx-sheet-sub">同一道分式方程</span></div>
+            <p class="mx-sheet-score"><strong>100</strong><span>分</span></p>
+            <p class="mx-sheet-pass" aria-hidden="true">满分</p>
+          </div>
+          <button type="button" class="mx-sheet-btn" data-mx-sheet-btn aria-expanded="false" aria-controls="mx-sheet-back-0"><span data-mx-sheet-label>翻到背面</span></button>
+          <div class="mx-sheet-back" id="mx-sheet-back-0" hidden>
+            <span class="mx-source-tag">独立完成</span>
+            <p class="mx-sheet-record">没有提示，自己从题目里认出去分母这一步，8 分钟写完并核对。</p>
+            <p class="mx-sheet-support"><b>这一次，它能支持</b>在这一次、这样的条件下，他独立完成了。</p>
+            <p class="mx-sheet-unknown"><b>它还不能说明</b>换一道题、隔一段时间，还能不能独立完成？</p>
+          </div>
+        </article>
+
+        <article class="mx-sheet" data-mx-sheet="1">
+          <div class="mx-sheet-front">
+            <div class="mx-sheet-head"><span class="mx-sheet-name">乙</span><span class="mx-sheet-sub">同一道分式方程</span></div>
+            <p class="mx-sheet-score"><strong>100</strong><span>分</span></p>
+            <p class="mx-sheet-pass" aria-hidden="true">满分</p>
+          </div>
+          <button type="button" class="mx-sheet-btn" data-mx-sheet-btn aria-expanded="false" aria-controls="mx-sheet-back-1"><span data-mx-sheet-label>翻到背面</span></button>
+          <div class="mx-sheet-back" id="mx-sheet-back-1" hidden>
+            <span class="mx-source-tag">反复尝试后完成</span>
+            <p class="mx-sheet-record">第一次符号抄错，第二次卡在去分母，第三次自己找到路径，24 分钟完成。</p>
+            <p class="mx-sheet-support"><b>这一次，它能支持</b>最终也独立完成了；留下的尝试还能用来观察他怎样调整。</p>
+            <p class="mx-sheet-unknown"><b>它还不能说明</b>每次都要试这么久吗？下次会不会仍然卡住？</p>
+          </div>
+        </article>
+
+        <article class="mx-sheet" data-mx-sheet="2">
+          <div class="mx-sheet-front">
+            <div class="mx-sheet-head"><span class="mx-sheet-name">丙</span><span class="mx-sheet-sub">同一道分式方程</span></div>
+            <p class="mx-sheet-score"><strong>100</strong><span>分</span></p>
+            <p class="mx-sheet-pass" aria-hidden="true">满分</p>
+          </div>
+          <button type="button" class="mx-sheet-btn" data-mx-sheet-btn aria-expanded="false" aria-controls="mx-sheet-back-2"><span data-mx-sheet-label>翻到背面</span></button>
+          <div class="mx-sheet-back" id="mx-sheet-back-2" hidden>
+            <span class="mx-source-tag">提示后完成</span>
+            <p class="mx-sheet-record">做对前几步，卡在去分母。老师提示了一句“再看看分母”，他把后面做完。</p>
+            <p class="mx-sheet-support"><b>这一次，它能支持</b>提示后的纸面推理可以核对。</p>
+            <p class="mx-sheet-unknown"><b>它还不能说明</b>究竟是哪一步被提示解决的？没有提示时，他会不会自己想起？</p>
+          </div>
+        </article>
+
+        <article class="mx-sheet" data-mx-sheet="3">
+          <div class="mx-sheet-front">
+            <div class="mx-sheet-head"><span class="mx-sheet-name">丁</span><span class="mx-sheet-sub">同一道分式方程</span></div>
+            <p class="mx-sheet-score"><strong>100</strong><span>分</span></p>
+            <p class="mx-sheet-pass" aria-hidden="true">满分</p>
+          </div>
+          <button type="button" class="mx-sheet-btn" data-mx-sheet-btn aria-expanded="false" aria-controls="mx-sheet-back-3"><span data-mx-sheet-label>翻到背面</span></button>
+          <div class="mx-sheet-back" id="mx-sheet-back-3" hidden>
+            <span class="mx-source-tag">照录答案</span>
+            <p class="mx-sheet-record">对照参考答案抄写，没有留下独立的尝试；纸面上的式子都是对的。</p>
+            <p class="mx-sheet-support"><b>这一次，它能支持</b>纸面逻辑是对的，抄写也没有错。</p>
+            <p class="mx-sheet-unknown"><b>它还不能说明</b>不能证明他独立会做，也不能证明他不会。来源不明时，未知就留作未知。</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="mx-sheets-coda">只看分数，四个人一样；只看来源，也还不能把一个人定下来。<strong>能支持什么结论，取决于记录里有什么、缺什么。</strong>完成来源与完成条件要分开记；未知就保留未知，不能靠字迹、分数或提交时间猜。</p>
+
+      <div class="mx-mirror" data-mx-mirror>
+        <header class="mx-mirror-head">
+          <p class="mx-kicker mx-kicker-red">镜子原则</p>
+          <div class="mx-mirror-title">
+            <h4>AI 不做裁判，做镜子。</h4>
+            <div class="mx-mirror-reqs" aria-label="三个要求"><span>可核验</span><span>可执行</span><span>可反驳</span></div>
+          </div>
+          <p>反馈要可核验、可执行、可反驳。先指明材料和位置；学生提出新证据时，要能撤回先前的描述与推断。</p>
+        </header>
+        <div class="mx-mirror-controls" role="group" aria-label="换一种反馈方式">
+          <button type="button" data-mx-mirror-mode="verdict" aria-pressed="true">先听一句判词</button>
+          <button type="button" data-mx-mirror-mode="mirror" aria-pressed="false">换成镜子</button>
+          <button type="button" data-mx-mirror-mode="appeal" aria-pressed="false">学生补来一条证据</button>
+        </div>
+        <div class="mx-mirror-exchange" aria-live="polite">
+          <p class="mx-mirror-student" data-mx-mirror-student hidden><span>学生补来一条证据</span><em class="mx-mirror-student-say" data-mx-mirror-student-say>“第 2 题我第一行就写了 x ≠ 2，后面也没有多出无效根。”</em></p>
+          <div class="mx-mirror-bubble">
+            <span class="mx-mirror-tag" data-mx-mirror-tag>一句判词</span>
+            <p class="mx-mirror-quote" data-mx-mirror-quote>“你总是忘记验根，说明你没有真正理解分式方程。”</p>
+            <p class="mx-mirror-why" data-mx-mirror-why>它把几页作业写成了对一个人的判断，却没有指出证据在哪儿，也没有给下一句话留余地。</p>
+          </div>
+        </div>
+        <p class="mx-mirror-foot">镜子也有照不到的地方：没写下“验根”，不等于没想过；另一种正确走法，也不该被判成错。对题也要审。证据不足时，就把“未知”写进记录，而不是补一个猜测。</p>
+      </div>
+
+      <p class="mx-mirror-src">以上对话为说明性示例，不是真实记录。</p>
+      <div class="mx-band-cta">
+        <button type="button" class="mx-jump" data-room="m2">进第 2 室 · 过程观察 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 · 五维：五个候选研究视角 -->
+  <div class="mx-band mx-band-dims">
+    <div class="mx-wrap">
+      <header class="mx-band-head">
+        <p class="mx-kicker">04　五维 · 换五副镜片</p>
+        <h3 class="mx-h3">哪些差别值得一直留意？</h3>
+        {{text:10}}
+      </header>
+
+      <div class="mx-dims" data-mx-dims>
+        <ul class="mx-dim-list">
+          <li class="mx-dim">
+            <h4 class="mx-dim-h"><button type="button" class="mx-dim-btn" data-mx-dim="K" aria-expanded="true" aria-controls="mx-dim-k"><span class="mx-dim-letter">K</span><span class="mx-dim-copy"><span class="mx-dim-name">知识识别</span><span class="mx-dim-q">我能不能自己想到该用什么？</span></span><span class="mx-dim-status">定义待核对</span><span class="mx-dim-plus" aria-hidden="true"></span></button></h4>
+            <div class="mx-dim-body" id="mx-dim-k">
+              <div class="mx-dim-inside">
+                <p class="mx-dim-read">能意识到这里该用什么，并提取出完整的方法。要区分识别情境、提取方法与只说出名称；不是一次正确率，也不是“查漏后补满”的同一个量。</p>
+                <p class="mx-dim-bound"><span>现在还不能说</span>现行口径同时留着加权正确率算子与状态口径：在“同一知识点反复做”上，两者结论相反，写代码前须先选定。</p>
+              </div>
+            </div>
+          </li>
+          <li class="mx-dim">
+            <h4 class="mx-dim-h"><button type="button" class="mx-dim-btn" data-mx-dim="A" aria-expanded="false" aria-controls="mx-dim-a"><span class="mx-dim-letter">A</span><span class="mx-dim-copy"><span class="mx-dim-name">实际发挥</span><span class="mx-dim-q">已经知道方法后，我通常能做到哪一步？</span></span><span class="mx-dim-status">A/U · 参数待校准</span><span class="mx-dim-plus" aria-hidden="true"></span></button></h4>
+            <div class="mx-dim-body" id="mx-dim-a" hidden>
+              <div class="mx-dim-inside">
+                <p class="mx-dim-read">知道方法之后，在给定的任务与条件下通常能做到什么程度。它与 U 一起，试图描述典型发挥与能力上沿之间的距离。</p>
+                <p class="mx-dim-bound"><span>现在还不能说</span>A 已改到 λ 轴上（0–9.2）；旧的 0–100 刻度与演示系数不能直接混算。参数是冷启动值，尚待校准。</p>
+              </div>
+            </div>
+          </li>
+          <li class="mx-dim">
+            <h4 class="mx-dim-h"><button type="button" class="mx-dim-btn" data-mx-dim="T" aria-expanded="false" aria-controls="mx-dim-t"><span class="mx-dim-letter">T</span><span class="mx-dim-copy"><span class="mx-dim-name">迁移重组</span><span class="mx-dim-q">换一种情境，我能否重新组织已经学过的知识？</span></span><span class="mx-dim-status">暂不计算</span><span class="mx-dim-plus" aria-hidden="true"></span></button></h4>
+            <div class="mx-dim-body" id="mx-dim-t" hidden>
+              <div class="mx-dim-inside">
+                <p class="mx-dim-read">另一个情境里，把学过的知识重新组织、跨过去用出来。</p>
+                <p class="mx-dim-bound"><span>现在还不能说</span>陌生是相对于个人历史而言，题难本身不是迁移证据。定义还在，算子已经删空、冻结。</p>
+              </div>
+            </div>
+          </li>
+          <li class="mx-dim">
+            <h4 class="mx-dim-h"><button type="button" class="mx-dim-btn" data-mx-dim="Q" aria-expanded="false" aria-controls="mx-dim-q"><span class="mx-dim-letter">Q</span><span class="mx-dim-copy"><span class="mx-dim-name">元认知</span><span class="mx-dim-q">我能否意识到自己的思考和学习出了什么问题？</span></span><span class="mx-dim-status">留待后续研究</span><span class="mx-dim-plus" aria-hidden="true"></span></button></h4>
+            <div class="mx-dim-body" id="mx-dim-q" hidden>
+              <div class="mx-dim-inside">
+                <p class="mx-dim-read">计划、监控、反思并调整自己的思考与学习。</p>
+                <p class="mx-dim-bound"><span>现在还不能说</span>留待自愿的思维链与后续行为核查，不用涂改痕迹、普通聊天或一次聪明话代替。采集留待后续研究。</p>
+              </div>
+            </div>
+          </li>
+          <li class="mx-dim">
+            <h4 class="mx-dim-h"><button type="button" class="mx-dim-btn" data-mx-dim="S" aria-expanded="false" aria-controls="mx-dim-s"><span class="mx-dim-letter">S</span><span class="mx-dim-copy"><span class="mx-dim-name">稳定性</span><span class="mx-dim-q">在相近的条件下，我能否稳定地发挥？</span></span><span class="mx-dim-status">暂不测量</span><span class="mx-dim-plus" aria-hidden="true"></span></button></h4>
+            <div class="mx-dim-body" id="mx-dim-s" hidden>
+              <div class="mx-dim-inside">
+                <p class="mx-dim-read">跨次比较在相近条件下的发挥，看看波动落在哪里、是否保持。</p>
+                <p class="mx-dim-bound"><span>现在还不能说</span>要先统一预测与观察的尺度，分开题难、时间、评分、模型误差与真实波动。公式暂不测量；A 改到 λ 轴后，旧加权式量纲已不成立。</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="mx-dims-note">单题的 K/T/S 现象分类，不等于已经测得三种个人属性。同一份证据至少要容许三类解释竞争：过往表现已经够用；五个视角各有额外信息；部分视角有层次或受情境调节。<strong>无法区分时，允许合并、暂缓或放弃部分假设。</strong></p>
+      <p class="mx-dims-output"><span>带走一张展签</span>五维是候选解释工具，不是五个分数。现阶段不输出个人五维评分。</p>
+      <div class="mx-band-cta">
+        <button type="button" class="mx-jump" data-room="m3">进第 3 室 · 能力模型 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 · A/U 与能力前沿 -->
+  <div class="mx-band mx-band-au">
+    <div class="mx-wrap">
+      <header class="mx-band-head">
+        <p class="mx-kicker">05　能力前沿</p>
+        <h3 class="mx-h3">偶尔做出一道难题，和经常做对</h3>
+        {{text:11}}
+      </header>
+
+      <div class="mx-au-model" data-mx-au>
+        <div class="mx-au-figure">
+          <div class="mx-au-figure-head">
+            <div><h4>难度 — 期望过程分</h4><p>横轴是难度档位 λ，纵轴是期望过程分 E。拖动右侧滑块，曲线、标记和公式一起变。</p></div>
+            <span class="mx-badge">历史候选 · 非实测</span>
+          </div>
+          <div class="mx-au-chart" data-mx-chart></div>
+          <ul class="mx-au-legend" aria-label="图例">
+            <li><i class="mx-le-curve" aria-hidden="true"></i>期望曲线 E</li>
+            <li><i class="mx-le-a" aria-hidden="true"></i>A 点 · E 恒为 0.80</li>
+            <li><i class="mx-le-u" aria-hidden="true"></i>U 候选上沿</li>
+            <li><i class="mx-le-p" aria-hidden="true"></i>本次 P</li>
+            <li><i class="mx-le-d" aria-hidden="true"></i>任务难度 λ<sub>D</sub></li>
+          </ul>
+          <p class="mx-au-reading" data-mx-reading aria-live="polite">λ<sub>D</sub> = 2.40：E = 0.551，P = 0.620。若记下这一次，λ<sub>A</sub> 会从 2.000 上移到 2.062；U 不会被这次抬高。</p>
+        </div>
+
+        <div class="mx-au-panel">
+          <div class="mx-au-meters">
+            <div class="mx-au-meter mx-au-meter-a"><span>A · 典型实际发挥</span><strong data-mx-a>2.000</strong><small>λ<sub>A</sub></small></div>
+            <div class="mx-au-meter mx-au-meter-u"><span>U · 能力前沿候选 <em class="mx-au-hypo" data-mx-hypo hidden>外扩假设</em></span><strong data-mx-u>3.330</strong><small>λ<sub>U</sub></small></div>
+            <div class="mx-au-gap"><span>发挥余量　U − A</span><strong data-mx-gap>1.330</strong></div>
+          </div>
+
+          <label class="mx-slider" for="mxAuD">
+            <span>这次任务的难度 <b>λ<sub>D</sub></b></span><output id="mxAuDout" data-mx-d-out for="mxAuD">2.40</output>
+            <input id="mxAuD" type="range" min="0" max="9.2" step="0.05" value="2.40" data-mx-d>
+          </label>
+          <label class="mx-slider" for="mxAuP">
+            <span>这次的过程分 <b>P</b></span><output id="mxAuPout" data-mx-p-out for="mxAuP">0.62</output>
+            <input id="mxAuP" type="range" min="0" max="1" step="0.01" value="0.62" data-mx-p>
+          </label>
+
+          <div class="mx-au-whatif">
+            <label class="mx-slider" for="mxAuU">
+              <span>假设：把前沿 λ<sub>U</sub> 往难处外扩</span><output id="mxAuUout" data-mx-u-out for="mxAuU">3.330</output>
+              <input id="mxAuU" type="range" min="3.33" max="9.2" step="0.01" value="3.33" data-mx-u-slider>
+            </label>
+            <p class="mx-au-hint">只作对照，不是 U 的更新规则。原稿的 U↑/U↓ 要用 D 坐标与 L 表计算；这里没有那张表，不替它编一个换算。</p>
+          </div>
+
+          <div class="mx-au-actions">
+            <button type="button" class="mx-btn mx-btn-primary" data-mx-commit>记下这一次</button>
+            <button type="button" class="mx-btn mx-btn-ghost" data-mx-reset>回到起点</button>
+          </div>
+
+          <div class="mx-formula" data-mx-formula>
+            <p><span>E =</span> <span class="mx-frac"><span>1</span><span>1 + e<sup>k(λ<sub>D</sub> − m) / s</sup></span></span></p>
+            <p>s = (λ<sub>U</sub> − λ<sub>A</sub>) / 2 + s<sub>0λ</sub> = <b data-mx-s>1.015</b></p>
+            <p>m = λ<sub>A</sub> − (s / k) · logit(1 − p<sub>t</sub>) = <b data-mx-m>2.469</b></p>
+            <p class="mx-formula-live" data-mx-eq>E(2.40) = 1 / (1 + e<sup>3 × (2.40 − 2.469) / 1.015</sup>) = <b>0.551</b></p>
+            <p class="mx-formula-anchor" data-mx-anchors>E(λ<sub>A</sub>) = 0.800　·　E(λ<sub>U</sub>) = 0.073</p>
+            <p>λ<sub>A</sub> ← λ<sub>A</sub> + α<sub>λ</sub> · (P − E)　，　0 ≤ λ<sub>A</sub> ≤ λ<sub>U</sub></p>
+          </div>
+
+          <p class="mx-au-result" data-mx-result aria-live="polite">拖动主控滑块，再按下“记下这一次”。这里只核算 A 的更新；U 留在原处，或被手动假设外扩。</p>
+        </div>
+      </div>
+
+      <p class="mx-au-key"><strong>A 可动，U 不轻动。</strong>做对难题的一部分，可以让 A 微涨；没有达到抬高前沿的证据，U 不该跟着上移。A ≤ U 是设计约束，不是模型有效的证明。</p>
+
+      <div class="mx-au-boundaries">
+        <article>
+          <span class="mx-mini-kicker">两条方向</span>
+          <h4>改善发挥，不是抬高前沿</h4>
+          <p>把 λ<sub>A</sub> 往右挪，曲线变陡、中心右移，A 点的 E 仍钉在 0.80；把 λ<sub>U</sub> 往右挪，s 变大，曲线以 A 为轴铺开，难处的期望才上升。两种变化是否对应不同练法，还需检验。</p>
+        </article>
+        <article>
+          <span class="mx-mini-kicker">边界</span>
+          <h4>历史最高分、真实上限、未来潜力，不能互换</h4>
+          <p>U 只是 A/U 模型的辅助估计量，不是第六维。一次受助成功、来源不明的记录或一次失误，都不足以直接确定前沿。难度和过程分本身，也要先能复核。</p>
+        </article>
+        <article>
+          <span class="mx-mini-kicker">来路</span>
+          <h4>17 道题的单人回放，还称不上测量</h4>
+          <p>参数是冷启动值，P<sub>c</sub> = 0.6 与跨单元通用性都待校准。原稿的六项检查说的是公式怎样响应、有没有越过约束，不是它估准了谁。</p>
+        </article>
+      </div>
+
+      <details class="mx-au-details">
+        <summary>原文里的 U 升降条件（这里不自动执行）</summary>
+        <p><b>U↑</b>　④ 区：D &gt; D<sub>U</sub> 且 P ≥ P<sub>c</sub>　→　λ<sub>U</sub> ← max(λ<sub>U</sub>, λ(min(0.94, D · g(P))))，其中 g(P) = a<sub>u</sub> + (1 − a<sub>u</sub>) · (P − P<sub>c</sub>) / (1 − P<sub>c</sub>)。</p>
+        <p><b>U↓</b>　② 区累计 k<sub>low</sub> = 3 次：D &lt; D<sub>A</sub> 且 P &lt; P<sub>c</sub>　→　λ<sub>U</sub> ← λ<sub>U</sub> − δ<sub>d</sub> · (λ<sub>U</sub> − λ<sub>A</sub>)。</p>
+        <p>这些条件用 D 与 D<sub>A</sub>、D<sub>U</sub> 比较，最后还要把 D · g(P) 经 L 表折算回 λ。这里没有带 L 表，所以保留 λ 坐标，不自动执行 U 的升降，也不把 λ<sub>D</sub> 伪装成 D。A 的更新（含 ⑤ 区微涨）仍按上式执行：任何观测都更新 A，约束 0 ≤ λ<sub>A</sub> ≤ λ<sub>U</sub>。</p>
+        <div class="mx-mathline">
+          <p>k = 3　　s<sub>0λ</sub> = 0.35　　p<sub>t</sub> = 0.80　　α<sub>λ</sub> = 0.9</p>
+          <p>δ<sub>d</sub> = 0.03　　k<sub>low</sub> = 3　　P<sub>c</sub> = 0.6　　a<sub>u</sub> = 0.75　　分母 = 9.2</p>
+          <p>起点：λ<sub>A</sub> = λ(0.30) = 2.00　　λ<sub>U</sub> = λ(0.50) = 3.33</p>
+          <p>归一化：λ / 9.2　→　课内极限 = 0.978</p>
+        </div>
+      </details>
+
+      <p class="mx-fineprint">依据：理论现行口径 §4.2（第 104–169 行）与 2026-10-06 决策 063 的节选；参数、起点与公式均按原文给出。这里只用 λ 值，不推 D 读数，也不另造 D→λ 映射。这是历史候选模型，不是测量工具，更不是对任何真人的评分。</p>
+      <p class="mx-fineprint">显示层原要求“D 值（甲）＋档位（乙）”都留；缺 L 表时，只显示 λ 与档位坐标，等原表接入后再补 D 读数。</p>
+      <div class="mx-band-cta">
+        <button type="button" class="mx-jump" data-room="m3">进第 3 室 · 能力模型 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
