@@ -1,0 +1,411 @@
+/* 理论展馆 V5 · 视觉精修
+   只覆盖表现层：保留暖纸、墨绿、朱红，不改 HTML、选择器和交互。
+   顺序：首屏 → AI 重组 → 判断转移 → 全景 → 移动端 → 降低动态。 */
+
+/* ── 01 首屏：把晚自习摊成一张有重量的纸页 ───────────────── */
+#top.op-start {
+  background:
+    radial-gradient(70% 76% at 82% 27%, rgba(232, 212, 171, .72), transparent 62%),
+    radial-gradient(46% 62% at 5% 94%, rgba(215, 225, 206, .55), transparent 72%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(24, 53, 47, .028) 47px 48px),
+    linear-gradient(115deg, #fcf9f1 0%, #f2ebdc 100%);
+}
+#top.op-start .op-intro {
+  position: relative;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+  padding-block: clamp(104px, 11vh, 132px) clamp(68px, 8vh, 100px);
+}
+#top.op-start .op-copy { position: relative; z-index: 2; }
+#top.op-start .op-eyebrow {
+  width: fit-content;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(25, 61, 50, .2);
+  letter-spacing: .08em;
+}
+#experience #top.op-start .op-copy h1 {
+  margin: 30px 0 26px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#experience #top.op-start .op-copy h1 em {
+  color: #ae4028;
+  padding-bottom: .06em;
+  background: linear-gradient(transparent 86%, rgba(174, 64, 40, .17) 0);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#experience #top.op-start .op-copy .essay-copy {
+  max-width: 33em;
+  margin: 0 0 30px;
+  color: #31483d;
+  font-size: clamp(16px, 1.22vw, 18px);
+  line-height: 1.9;
+}
+#top.op-start .op-copy .essay-copy p { margin: 0 0 .7em; }
+#top.op-start .op-links { gap: 12px; margin-top: 28px; }
+#top.op-start .op-links a { font-size: 14px; letter-spacing: .015em; }
+#top.op-start .op-links a:first-child {
+  padding: 11px 20px;
+  border: 1px solid #183c33;
+  border-radius: 999px;
+}
+#top.op-start .op-links a:last-child { opacity: .8; }
+#top.op-start .op-links a:focus-visible {
+  outline: 3px solid #b64d31;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+#top.op-start .op-desk { padding-top: 34px; }
+#top.op-start .op-stack {
+  width: min(90%, 422px);
+  height: 426px;
+  transform: rotate(2.4deg);
+}
+#top.op-start .op-page {
+  box-shadow: 0 22px 50px rgba(54, 38, 14, .15), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+#top.op-start .op-note {
+  margin: -42px 0 0 -2%;
+  font-size: 17px;
+  letter-spacing: .01em;
+}
+
+/* ── 02 AI 重组：由纸页进入深色的观察台 ─────────────────── */
+#op-stream { background: linear-gradient(#e8e2d3 0%, #1b3b32 48%, #102d26 92%); }
+.op-stage {
+  top: 72px;
+  height: calc(100svh - 72px);
+  padding-inline: max(5.8vw, 24px);
+  background: radial-gradient(60% 70% at 42% 42%, rgba(255, 252, 240, .5), transparent 68%), #e9e4d7;
+  color: #203b31;
+}
+.op-stage[data-phase="1"] {
+  background: radial-gradient(58% 70% at 42% 44%, rgba(52, 99, 83, .6), transparent 70%), #1b3b32;
+  color: #f6f2e4;
+}
+.op-stage[data-phase="2"],
+.op-stage[data-phase="3"] {
+  background:
+    radial-gradient(52% 68% at 42% 44%, rgba(55, 108, 88, .55), transparent 72%),
+    radial-gradient(75% 70% at 86% 5%, rgba(126, 146, 95, .12), transparent 64%),
+    #102d26;
+  color: #f8f4e5;
+}
+#op-stage-label {
+  margin: 0 0 12px;
+  font: 600 13px/1.6 var(--font-sans);
+  letter-spacing: .1em;
+}
+.op-stage[data-phase="0"] #op-stage-label { color: #9e3e28; }
+.op-stage:is([data-phase="1"], [data-phase="2"], [data-phase="3"]) #op-stage-label { color: #f3c37f; }
+#op-stage-title {
+  margin: 0 0 20px;
+  font-size: clamp(33px, 4.15vw, 58px);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#op-stage-explain {
+  max-width: 33em;
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.85;
+  opacity: .88;
+}
+.op-stage-copy { padding-bottom: 36px; }
+#op-files i {
+  width: 11%;
+  padding: 6% 1% 0;
+  font-size: clamp(9px, .72vw, 12px);
+  line-height: 1.45;
+  opacity: .84;
+  box-shadow: 0 5px 12px rgba(8, 24, 19, .24);
+}
+#op-files i.hot {
+  width: 29%;
+  padding-top: 10%;
+  font-size: clamp(11px, .92vw, 14px);
+  opacity: 1;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .36), 0 0 0 1px rgba(237, 174, 98, .45);
+}
+/* 把三份被挑出的记录展开在同一条阅读线上，避免第三份越出画框。 */
+#op-files i.hot:nth-child(1) { left: 21% !important; }
+#op-files i.hot:nth-child(2) { left: 50% !important; }
+#op-files i.hot:nth-child(3) { left: 79% !important; }
+#op-files::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 21%;
+  right: 21%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(234, 180, 108, .6) 14%, rgba(234, 180, 108, .6) 86%, transparent);
+  opacity: 0;
+}
+.op-stage:is([data-phase="2"], [data-phase="3"]) #op-files::before { opacity: .8; }
+.op-stage:is([data-phase="2"], [data-phase="3"]) #op-files i:not(.hot) { opacity: .1; }
+.op-ai {
+  padding-top: clamp(80px, 10vw, 132px);
+  background:
+    radial-gradient(60% 55% at 86% 8%, rgba(92, 131, 104, .25), transparent 66%),
+    linear-gradient(180deg, #102d26 0%, #0e2922 100%);
+}
+.op-ai > .op-eyebrow { letter-spacing: .08em; }
+.op-ai > h2 { max-width: 18em; margin-bottom: 26px; }
+.op-ai .op-modes { gap: 10px; margin-top: 30px; }
+.op-ai .op-modes button { min-height: 44px; padding: 11px 20px; font-size: 15px; }
+.op-ai .op-modes button:hover { background: rgba(255, 255, 255, .08); }
+.op-ai .op-modes [aria-pressed="true"] { box-shadow: 0 6px 20px rgba(0, 0, 0, .2); }
+.op-ai .op-chat {
+  margin-top: 34px;
+  padding: 32px 0;
+  gap: clamp(24px, 4.5vw, 66px);
+}
+.op-ai .op-chat > div:last-child {
+  padding: 22px 26px 24px;
+  border: 1px solid rgba(241, 226, 192, .17);
+  border-radius: 4px 16px 16px;
+  background: rgba(242, 234, 209, .065);
+}
+.op-ai .op-chat small { display: block; margin-bottom: 8px; }
+.op-ai .op-chat p { margin: 0; color: #fbf6e8; }
+.op-ai #op-roles { margin-top: 64px; }
+.op-ai #op-roles h3 { margin-bottom: 16px; }
+.op-ai #op-role-copy {
+  max-width: 42em;
+  min-height: 78px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(243, 193, 124, .5);
+  line-height: 1.9;
+}
+.op-ai .op-conclusion { margin-top: 74px; }
+
+/* ── 03 判断转移：一张逐行交出判断的练习纸 ──────────────── */
+#agency {
+  background: linear-gradient(180deg, #13372e 0%, #21483d 38%, #e8e4d4 67%, #fbf7ed 100%);
+  padding-bottom: clamp(70px, 8vw, 120px);
+}
+#agency .v5-handoff {
+  max-width: 18em;
+  margin-inline: auto;
+  line-height: 1.42;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+#agency .v5-handoff em {
+  background: linear-gradient(transparent 86%, rgba(255, 204, 144, .22) 0);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* 交出判断之后的正文已经落在浅色纸面上，不再沿用白字。 */
+#experience #agency > .v5-width > .v5-transfer + .essay-copy { color: #203d33; }
+#agency .v5-transfer {
+  max-width: 920px;
+  margin: 54px auto;
+  padding: clamp(28px, 4vw, 52px);
+  border: 1px solid rgba(35, 78, 63, .16);
+  border-left: 5px solid #ad452b;
+  border-radius: 6px 24px 24px 6px;
+  background: linear-gradient(135deg, #fffdf6, #f8f2e3);
+  box-shadow: 0 30px 70px rgba(7, 25, 20, .24), inset 0 1px 0 #fff;
+}
+.v5-transfer > label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: .03em;
+}
+.v5-transfer output { float: none; font-size: clamp(18px, 1.6vw, 24px); font-weight: 600; }
+#v5-week {
+  display: block;
+  height: 6px;
+  margin: 26px 0 22px;
+  padding: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b0472e, #b68a50 52%, #2d6754);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+#v5-week::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #1c493b;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 3px 10px rgba(15, 40, 31, .24);
+}
+#v5-week::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #1c493b;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 3px 10px rgba(15, 40, 31, .24);
+}
+#v5-week:focus-visible { outline: 3px solid #b64d31; outline-offset: 8px; }
+#agency .v5-legend { color: #506d61; font-size: 12px; letter-spacing: .08em; }
+#agency .v5-legend span:last-child { color: #9e412c; }
+.v5-transfer #v5-tasks > div { height: 60px; gap: 18px; border-bottom-color: rgba(32, 73, 58, .14); }
+.v5-transfer #v5-tasks i { background: linear-gradient(90deg, #bdc9ba, #d6c6a7); }
+.v5-transfer #v5-tasks b {
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 0 0 4px rgba(35, 85, 70, .08);
+}
+.v5-transfer #v5-tasks .mine b {
+  left: calc(100% - 36px);
+  background: #ad452b;
+  box-shadow: 0 0 0 4px rgba(173, 69, 43, .13);
+}
+.v5-transfer .v5-compare { margin: 30px 0 24px; }
+.v5-transfer .v5-compare p {
+  padding-top: 18px;
+  border-top: 1px solid rgba(33, 76, 61, .16);
+  font-size: 16.5px;
+  line-height: 1.85;
+}
+.v5-transfer .v5-compare p:last-child { color: #1a493a; font-weight: 550; }
+
+/* ── 04 全景：一张有中心、有引力、也留有空隙的星图 ───────── */
+#panorama {
+  padding-bottom: clamp(84px, 10vw, 144px);
+  background:
+    radial-gradient(46% 52% at 50% 49%, rgba(57, 110, 91, .48), transparent 72%),
+    radial-gradient(70% 70% at 80% 0%, rgba(130, 149, 96, .1), transparent 60%),
+    #102d27;
+}
+#panorama .v5-intro h2 { font-size: clamp(35px, 4.7vw, 66px); line-height: 1.3; }
+#panorama .v5-scenarios { margin-top: 28px; }
+#panorama .v5-scenarios button { padding: 10px 17px; border-color: rgba(248, 236, 209, .28); background: rgba(255, 255, 255, .03); }
+#panorama .v5-scenarios button:hover { background: rgba(255, 255, 255, .09); }
+#panorama .v5-scenarios .is-active { background: #f5e2bb; color: #15372c; box-shadow: 0 7px 22px rgba(0, 0, 0, .22); }
+#panorama .v5-orbit { min-height: 560px; margin: 44px 0 18px; }
+#panorama .v5-orbit > svg { stroke: rgba(232, 232, 210, .34); }
+#panorama .v5-orbit > svg path { stroke-opacity: .7; }
+#panorama .v5-circuit { stroke: #f6c477; stroke-width: 1.5; filter: drop-shadow(0 0 4px rgba(246, 196, 119, .42)); }
+#panorama .v5-orbit .v5-nucleus {
+  width: 33%;
+  min-height: 170px;
+  padding: 28px 24px;
+  border: 1px solid rgba(247, 211, 150, .26);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 38%, #2b5b4d 0%, #184236 64%, #12372d 100%);
+  box-shadow: 0 0 0 18px rgba(241, 198, 130, .035), 0 0 64px rgba(240, 184, 104, .13);
+}
+#panorama .v5-nucleus strong { font-family: var(--font-display); font-size: clamp(21px, 2vw, 31px); line-height: 1.5; font-weight: 600; }
+#panorama .v5-nucleus small { font-size: 12px; }
+#panorama .v5-nucleus span { color: #d9e3d8; font-size: 13px; line-height: 1.65; }
+#panorama .v5-orbit .atlas-door {
+  width: 28%;
+  min-height: 138px;
+  padding: 18px 10px;
+  gap: 6px;
+  border: 1px solid rgba(247, 235, 210, .26);
+  border-radius: 54% 46% 52% 48% / 49% 52% 48% 51%;
+  background: linear-gradient(145deg, rgba(39, 88, 72, .96), rgba(21, 57, 46, .98));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .26), inset 0 1px 0 rgba(255, 255, 255, .08);
+  font-size: 13px;
+  line-height: 1.55;
+}
+#panorama .v5-orbit .atlas-door:hover { background: linear-gradient(145deg, #35715c, #1e4c3d); }
+#panorama .v5-orbit .atlas-door strong { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.35; }
+#panorama .v5-orbit .atlas-door:focus-visible { outline: 3px solid #f4c783; outline-offset: 5px; }
+#panorama #atlasCaption { min-height: 1.7em; color: #f5e5c5; font-size: 15px; }
+
+/* ── 05 移动端：先文字后纸页，所有状态仍然完整可读 ─────────── */
+@media (max-width: 800px) {
+  #top.op-start .op-intro {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: 0;
+    padding-block: 104px 52px;
+  }
+  #experience #top.op-start .op-copy h1 {
+    margin: 24px 0 20px;
+    font-size: clamp(30px, 9vw, 51px);
+    line-height: 1.28;
+  }
+  #experience #top.op-start .op-copy .essay-copy { margin-bottom: 24px; font-size: 16px; line-height: 1.86; }
+  #top.op-start .op-desk { padding-top: 0; }
+  #top.op-start .op-stack { width: min(86%, 338px); height: 356px; }
+  #top.op-start .op-note { margin-top: -34px; font-size: 15px; }
+  #top.op-start .op-links { gap: 10px; margin-top: 24px; }
+  #top.op-start .op-links a { font-size: 14px; }
+  #top.op-start .op-links a:first-child { padding: 10px 16px; }
+
+  .op-ai { padding: 70px 6% 76px; }
+  .op-ai > h2 { font-size: clamp(29px, 7.4vw, 44px); line-height: 1.32; }
+  .op-ai .op-modes button { padding: 10px 15px; font-size: 14px; }
+  .op-ai .op-chat { margin-top: 26px; gap: 18px; padding: 24px 0; }
+  .op-ai .op-chat > div:last-child { padding: 18px 20px 20px; border-radius: 4px 14px 14px; }
+  .op-ai .op-chat p { font-size: 16px; line-height: 1.85; }
+  .op-ai #op-roles { margin-top: 44px; }
+  .op-ai #op-role-copy { min-height: 0; font-size: 15px; line-height: 1.8; }
+
+  .op-stage {
+    top: 72px;
+    height: calc(100svh - 72px);
+    grid-template-rows: minmax(170px, 38%) auto;
+    align-content: center;
+    gap: 10px;
+    padding: 14px 6vw 12px;
+  }
+  .op-stage-copy { min-height: 0; padding-bottom: 0; }
+  #op-stage-label { margin-bottom: 5px; font-size: 11px; }
+  #op-stage-title { margin-bottom: 8px; font-size: clamp(24px, 6.8vw, 33px); line-height: 1.32; }
+  #op-stage-explain { font-size: 14px; line-height: 1.7; }
+  #op-files i { font-size: 8.5px; }
+
+  #agency .v5-handoff { font-size: clamp(29px, 7.6vw, 44px); line-height: 1.45; }
+  #agency .v5-transfer { margin: 32px auto; padding: 25px 20px; border-left-width: 4px; border-radius: 6px 18px 18px 6px; }
+  .v5-transfer > label { font-size: 14px; }
+  #v5-week { margin: 22px 0 18px; }
+  .v5-transfer #v5-tasks > div { height: 54px; gap: 12px; }
+  .v5-transfer #v5-tasks b { top: 10px; left: 78px; width: 34px; height: 34px; font-size: 12px; }
+  .v5-transfer #v5-tasks .mine b { left: calc(100% - 34px); }
+  .v5-transfer .v5-compare { margin: 24px 0 18px; }
+  .v5-transfer .v5-compare p { font-size: 15.5px; line-height: 1.82; }
+
+  #panorama .v5-intro h2 { font-size: clamp(30px, 7.5vw, 46px); line-height: 1.35; }
+  #panorama .v5-orbit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-height: 0; margin-top: 32px; }
+  #panorama .v5-orbit .v5-nucleus { position: relative; inset: auto; translate: none; order: -1; width: 100%; min-height: 0; grid-column: 1 / -1; padding: 24px 14px; border-radius: 20px; box-shadow: 0 0 0 8px rgba(241, 198, 130, .035); }
+  #panorama .v5-orbit .v5-nucleus strong { font-size: clamp(20px, 5.4vw, 28px); }
+  #panorama .v5-orbit .atlas-door { position: relative; inset: auto; translate: none; width: 100%; min-height: 140px; padding: 20px 10px; border-radius: 16px; font-size: 13px; }
+  #panorama .v5-orbit .atlas-door strong { font-size: 16px; }
+}
+@media (max-width: 800px) and (max-height: 700px) {
+  .op-stage { grid-template-rows: minmax(140px, 35%) auto; padding-block: 8px; }
+  #op-stage-title { font-size: 23px; margin-bottom: 5px; }
+  #op-stage-explain { font-size: 13px; line-height: 1.55; }
+}
+@media (max-width: 420px) {
+  #top.op-start .op-intro { padding-top: 96px; }
+  #top.op-start .op-stack { width: min(88%, 300px); height: 356px; }
+  #top.op-start .op-page { padding: 26px 16px 20px 32px; }
+}
+@media (max-width: 520px) {
+  .v5-transfer .v5-compare { grid-template-columns: 1fr; gap: 12px; }
+  .v5-transfer .v5-compare p { padding-top: 14px; font-size: 15px; }
+}
+
+/* ── 06 降低动态：保留换页和阶段信息，只关闭位移与循环 ───── */
+@media (prefers-reduced-motion: reduce) {
+  #op-files::before { transition: none; }
+  #v5-week::-webkit-slider-thumb { box-shadow: none; }
+  #v5-week::-moz-range-thumb { box-shadow: none; }
+  .v5-orbit .v5-circuit { animation: none; }
+  .v5-transfer #v5-tasks b { transition: none; }
+}

@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f1ebdf">
+  <meta name="description" content="跟着小林回看一学期的学习记录，决定今晚怎样练，再到一周后检验自己的判断。虚构案例，离线阅读，无在线模型。">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none';">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142723'/%3E%3Cpath d='M7 9h18v14H7zM7 16h8M15 16v7M20 16h5M23 16v7' fill='none' stroke='%23f2ecdf' stroke-width='1.4'/%3E%3Ccircle cx='15' cy='16' r='2' fill='%23d99b72'/%3E%3C/svg%3E">
+  <title>学习留下了什么？｜个性化 AI 学习理论展馆 V6</title>
+  <link rel="stylesheet" href="extensions/reader.css">
+  <script>
+    document.documentElement.classList.add("js");
+    window.addEventListener("error", function () {
+      if (!document.documentElement.classList.contains("is-ready")) {
+        document.documentElement.classList.remove("js");
+      }
+    });
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extensions/type.css">
+<!-- styles -->
+</head>
+<body>
+  <a class="skip-link" href="#why">跳到正文</a>
+  <div class="read-progress" aria-hidden="true"><i id="readProgress"></i></div>
+
+  <header class="site-head" id="siteHead">
+    <div class="site-head-inner">
+      <a class="brand" href="#top" aria-label="理论展馆，回到开场">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 7.5h22v17H5zM5 14h9M14 14v10.5M19.5 14h7.5M23 14v10.5"/>
+            <circle cx="14" cy="14" r="1.8" fill="currentColor" stroke="none"/>
+            <path d="M19.5 20.5l7-6.5"/>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>理论展馆</strong><small>ATLAS OF LEARNING</small></span>
+      </a>
+      <nav class="head-nav" aria-label="章节导航">
+        <a href="#why">为什么学</a><a href="#structure">理解学习</a><a href="#bridge">怎么选</a><a href="#agency">谁来判断</a><a href="#panorama">理论全景</a><a href="#open-study">参与研究</a>
+      </nav>
+      <div class="head-actions">
+        <a class="read-book" href="#homeExtensions">读原文</a>
+        <button class="partner-trigger" id="partnerOpen" type="button">
+          <span>AI 助理</span>
+          <small>本地版</small>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="experience">
+<!-- scenes -->
+    <section class="section backstage" id="backstage" data-chapter="现实检验" aria-labelledby="backstage-title">
+      <div class="section-inner">
+        <header class="section-heading" data-reveal>
+          <p class="overline">从小林的故事，回到真实研究</p>
+          <h2 id="backstage-title">故事可以重来。<br><em>证据要另外找。</em></h2>
+          <p class="section-lead">最早试用的是发起人自己和身边的高一同学。作者熟悉设计，看到一句模糊的提示也能猜到它的意思。这样的自测不能代替其他学习者的反馈。</p>
+          <p class="section-lead">我们已经写出了一些公式，也用少量记录检查过它们怎样变化。要证明它们能解释一个人的学习情况，甚至帮他学得更好，还得分开做下面几项检验。</p>
+        </header>
+
+        <div class="backstage-grid">
+          <article class="loop-machine" data-reveal>
+            <span class="label">一轮完整运行</span>
+            <h3>从目标出发，回到下一轮行动。</h3>
+            <ol class="loop-list">
+              <li><span>01</span><p>个人成长目标 → 日常学习与实践</p></li>
+              <li><span>02</span><p>低负担获得过程证据 → AI 整理 → 本人核对、补充或反驳</p></li>
+              <li><span>03</span><p>修正能力解释 → 找出反复出现的问题</p></li>
+              <li><span>04</span><p>比较突破方向及时间成本 → 本人选择 → 针对性实践</p></li>
+              <li><span>05</span><p>无辅助、延迟和新情境复核</p></li>
+            </ol>
+            <div class="loop-branches" role="group" aria-label="复核后的三种走向">
+              <button type="button" data-loop-branch="keep" aria-pressed="true">改善保持</button>
+              <button type="button" data-loop-branch="none" aria-pressed="false">没有改善</button>
+              <button type="button" data-loop-branch="unknown" aria-pressed="false">证据不足</button>
+            </div>
+            <p class="loop-result" id="loopResult" aria-live="polite">减少该项投入与提示，把时间还给下一项。</p>
+            <p class="fine">若某份作答后来确认受过提示，应撤回受影响的独立能力推断；不能让早期误判，变成越来越牢固的标签。</p>
+          </article>
+
+          <article class="tests-machine" data-reveal>
+            <span class="label">四项检验</span>
+            <h3>“看起来有用”，不算证明。</h3>
+            <div class="tests-tabs" role="tablist" aria-label="选择一项检验">
+              <button type="button" role="tab" id="testTab-process" aria-selected="true" aria-controls="testPanel" data-test="process">读懂过程？</button>
+              <button type="button" role="tab" id="testTab-explain" aria-selected="false" aria-controls="testPanel" data-test="explain" tabindex="-1">解释能区分？</button>
+              <button type="button" role="tab" id="testTab-predict" aria-selected="false" aria-controls="testPanel" data-test="predict" tabindex="-1">能预测下一次？</button>
+              <button type="button" role="tab" id="testTab-benefit" aria-selected="false" aria-controls="testPanel" data-test="benefit" tabindex="-1">学生受益了吗？</button>
+            </div>
+            <div class="test-panel" id="testPanel" role="tabpanel" aria-labelledby="testTab-process">
+              <p class="test-question" id="testQuestion">AI 读懂过程了吗？</p>
+              <div class="test-row test-bad"><span>什么不算证明</span><p id="testBad">知道分数后能解释扣分。</p></div>
+              <div class="test-row test-good"><span>更有用的比较</span><p id="testGood">隐去分数，对照正确异解、真正缺步、残缺材料和独立人工判据。</p></div>
+            </div>
+            <p class="fine">已有个人材料结构盘点和已知得分下的审阅探索。旧回溯的“84%”不能作为独立诊断准确率；单人结果不能替代推广证据。现阶段仍缺可靠盲测、可区分的能力证据和干预后测。</p>
+          </article>
+        </div>
+
+</div></section>
+<!-- end -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M5 7.5h22v17H5zM5 14h9M14 14v10.5M19.5 14h7.5M23 14v10.5"/><circle cx="14" cy="14" r="1.8" fill="currentColor" stroke="none"/><path d="M19.5 20.5l7-6.5"/></svg>
+          </span>
+          <div><strong>理论展馆</strong><small>V6 · 个性化 AI 学习研究</small></div>
+        </div>
+        <a class="back-top" href="#top">回到开场 ↑</a>
+      </div>
+      <p>内容依据《个性化 AI 学习理论全景｜按目的组织的归纳 v0.1》（2026-12-25）组织。这里的案例用于说明概念，不是研究数据。原文与 37 条出处可在“读原文”中查阅。</p>
+      <div class="footer-tags">
+        <span>完全离线</span><span>无在线模型</span><span>无第三方请求</span><span>质疑只存本机</span><span>可键盘操作</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 六间展厅的本地模板：进入展厅时才挂载 -->
+  <template id="tpl-m1">
+    <div class="room-hero" data-chapter="学习结构">
+      <p class="overline"><span class="index-tag">01</span>理解学习 · 房间 01</p>
+      <h2 class="room-title">学习结构</h2>
+      <p class="room-lead">老师一说“用求根公式”，你马上就算出来了。那刚才卡住时，你是想不起公式，还是没想到这道题可以这样解？</p>
+    </div>
+    <div class="room-concepts">
+      <article><span class="label">本室要问</span><p>当一个人“做不出来”，该观察哪一步？</p></article>
+      <article><span class="label">先记住</span><p>老师一讲就懂，自己却做不出，可能是老师已经替学生完成了识别方法或组织信息的工作。</p></article>
+      <article><span class="label">不是</span><p>不是给所有人的思考规定一条固定路线。检查可能发生在任何一步，执行中也可能回头重选方法。</p></article>
+    </div>
+    <div class="room-exhibit">
+      <header class="exhibit-head">
+        <div><span class="label">互动 01</span><h3>你卡在哪一步？</h3><p>选一种你遇到过的情况，或直接点下面的步骤。</p></div>
+        <span class="exhibit-tip">点击尝试</span>
+      </header>
+      <div class="process-lab" data-process-lab>
+        <div class="scenario-row" role="group" aria-label="从一种表现开始查看">
+          <button type="button" class="scenario is-active" data-scenario="stuck" aria-pressed="true">听懂了，却做不出</button>
+          <button type="button" class="scenario" data-scenario="late" aria-pressed="false">同样没赶上车</button>
+          <button type="button" class="scenario" data-scenario="review" aria-pressed="false">想复盘一次</button>
+        </div>
+        <p class="process-story" data-process-story aria-live="polite">先别把“做不出”归成不努力。沿着过程走一遍，看看是哪一步没有被看见。</p>
+        <div class="process-flow" aria-label="学习过程的可提问节点">
+          <div class="process-row">
+            <button type="button" class="flow-node" data-flow="0"><span>01</span><strong>积累知识与经验</strong></button>
+            <i class="flow-arrow" aria-hidden="true">→</i>
+            <button type="button" class="flow-node" data-flow="1"><span>02</span><strong>理解当前情境</strong></button>
+            <i class="flow-arrow" aria-hidden="true">→</i>
+            <button type="button" class="flow-node" data-flow="2"><span>03</span><strong>识别与提取</strong></button>
+            <i class="flow-arrow" aria-hidden="true">→</i>
+            <button type="button" class="flow-node" data-flow="3"><span>04</span><strong>组织与重构</strong></button>
+          </div>
+          <div class="flow-turn" aria-hidden="true"><span>↓</span><small>执行之后，仍可回头</small></div>
+          <div class="process-row process-row-bottom">
+            <button type="button" class="flow-node" data-flow="4"><span>05</span><strong>执行步骤</strong></button>
+            <i class="flow-arrow" aria-hidden="true">→</i>
+            <button type="button" class="flow-node" data-flow="5"><span>06</span><strong>监控与调整</strong></button>
+            <i class="flow-arrow" aria-hidden="true">→</i>
+            <button type="button" class="flow-node" data-flow="6"><span>07</span><strong>实际结果</strong></button>
+            <i class="flow-arrow" aria-hidden="true">→</i>
+            <button type="button" class="flow-node" data-flow="7"><span>08</span><strong>改变下一次</strong></button>
+          </div>
+          <div class="flow-return" aria-hidden="true"><span>↺</span>根据反馈，改变下一次行动</div>
+        </div>
+        <div class="process-detail" data-process-detail aria-live="polite">
+          <div class="detail-top"><span data-flow-detail-no>01</span><h4 data-flow-detail-title>积累知识与经验</h4></div>
+          <p data-flow-detail-copy></p>
+          <p class="detail-ask"><span>可以问</span><em data-flow-detail-ask></em></p>
+        </div>
+      </div>
+    </div>
+    <div class="room-pair">
+      <article class="paper-note"><span class="label">火车例子</span><h3>看懂地图、算对时间、预留安检、临时改道，是不同本事。</h3><p>两个人都没赶上车：一个可能漏算换乘时间，一个可能遇到临时停运。只看“迟到”，分不出他们各自该改什么。</p></article>
+      <article class="boundary-note"><span class="label">本室边界</span><p>这是一张用来提问的过程图，不是固定认知顺序。一个模块尚未完成，也可以把缺少的证据明确交给下一室。</p></article>
+    </div>
+    <div class="room-output"><span class="label">再想一想</span><p>一张可以用来提问的过程图：先确定要观察哪一步，而不是马上给整道题贴标签。</p></div>
+    <div class="ext-slot" data-extension-slot="m1"></div>
+  </template>
+
+  <template id="tpl-m2">
+    <div class="room-hero" data-chapter="过程观察">
+      <p class="overline"><span class="index-tag">02</span>理解学习 · 房间 02</p>
+      <h2 class="room-title">过程观察</h2>
+      <p class="room-lead">四份作业，答案都对。假如你是老师，明天要换一道题让大家独立完成，你觉得谁能做出来？</p>
+    </div>
+    <div class="room-exhibit">
+      <header class="exhibit-head">
+        <div><span class="label">互动 02</span><h3>同样的分数，不同的做法</h3><p>翻开每份作业，看看当时谁得到了提示。</p></div>
+        <span class="exhibit-tip">点击尝试</span>
+      </header>
+      <div class="mirror-lab" data-mirror-lab data-mode="score">
+        <div class="mirror-top">
+          <div class="mirror-scores" role="group" aria-label="四位学生的成绩">
+            <button type="button" class="score-card is-active" data-mirror-person="A" aria-pressed="true"><span>甲</span><strong>100</strong></button>
+            <button type="button" class="score-card" data-mirror-person="B" aria-pressed="false"><span>乙</span><strong>100</strong></button>
+            <button type="button" class="score-card" data-mirror-person="C" aria-pressed="false"><span>丙</span><strong>100</strong></button>
+            <button type="button" class="score-card" data-mirror-person="D" aria-pressed="false"><span>丁</span><strong>100</strong></button>
+          </div>
+          <button type="button" class="mirror-reveal" data-mirror-reveal aria-pressed="false">揭示来源记录</button>
+        </div>
+        <div class="mirror-viewport">
+          <div class="mirror-score-view" data-score-view>
+            <p class="big-score">四个人，都是 <strong>100</strong>。</p>
+            <p>这能告诉你：这一次，纸面上的答案得了满分。</p>
+            <div class="unknown-chips"><span>是否独立完成？未知</span><span>用了什么提示？未知</span><span>下次还稳定吗？未知</span></div>
+          </div>
+          <div class="mirror-evidence" data-evidence-view hidden>
+            <div class="evidence-subject">
+              <span class="evidence-seal" data-evidence-seal>甲</span>
+              <div><strong data-evidence-name>独立识别方法并完整推导</strong><small data-evidence-tag>独立完成 · 完整过程</small></div>
+            </div>
+            <ol class="evidence-timeline" data-evidence-timeline></ol>
+            <div class="evidence-conclusion">
+              <span class="label">这份记录能支持什么</span>
+              <p data-evidence-support></p>
+              <p class="still-unknown" data-evidence-unknown></p>
+            </div>
+          </div>
+        </div>
+        <p class="mirror-foot" data-mirror-foot aria-live="polite">只看分数时，四个“满分”无法告诉你他是否独立完成。</p>
+      </div>
+    </div>
+    <div class="mirror-principle">
+      <div>
+        <span class="label">反馈不是裁判</span>
+        <h3>AI 不做裁判，做镜子。</h3>
+        <p>先指明材料和位置；把原始事实、现象描述、候选解释、其他解释与仍然未知的部分分开。学生提出新证据时，要能撤回错误描述及相关推断。</p>
+      </div>
+      <div class="mirror-stamps" aria-label="反馈的三个要求">
+        <span><b>可核验</b><small>指向材料与位置</small></span>
+        <span><b>可执行</b><small>留下行动的可能</small></span>
+        <span><b>可反驳</b><small>新证据能改判断</small></span>
+      </div>
+    </div>
+    <div class="rewrite-grid">
+      <div><span class="label">避免直接下的判断</span><p class="rewrite-bad">“你很粗心。”</p><p class="rewrite-bad">“你没有真正理解。”</p></div>
+      <div class="rewrite-arrow" aria-hidden="true">→</div>
+      <div><span class="label">有相应证据时，可以怎样说</span><p>“这批题缺的是「提定义域」这一步，4 道里有 3 道缺。”</p><p>“给出方法时完成了计算；另几道需要自主选择方法的任务尚未完成。”</p></div>
+    </div>
+    <div class="room-pair">
+      <article class="paper-note"><span class="label">对题也审</span><p>如果变形已经保证分母不为零，没写“验根”也可能正确。有学生主动排除无效根，也可能是正面线索：在什么条件下，他能自己想起检查？只收错题，这两条线索都会丢。</p></article>
+      <article class="boundary-note"><span class="label">本室边界</span><p>提示可能只解决其中一步；较长的路径也可能更适合本人。未知就保留未知，不能靠字迹、分数或提交时间猜测。</p></article>
+    </div>
+    <div class="room-output"><span class="label">再想一想</span><p>一条标明位置、作答条件、可支持结论和未知项的观察记录。</p></div>
+    <div class="ext-slot" data-extension-slot="m2"></div>
+  </template>
+
+  <template id="tpl-m3">
+    <div class="room-hero" data-chapter="能力模型">
+      <p class="overline"><span class="index-tag">03</span>认识个体 · 房间 03</p>
+      <h2 class="room-title">能力模型</h2>
+      <p class="room-lead">有人背得出公式，做题时却想不到用它。有人一眼就选对了方法，算到一半又卡住了。两个人都说“我不会”，他们需要的帮助一样吗？</p>
+    </div>
+    <div class="two-views">
+      <article><span class="label">知识结构</span><h3>概念、方法、知识点及其关系</h3><p>以定义域为例：是否知道哪些表达式对变量有取值限制？</p></article>
+      <article><span class="label">能力结构</span><h3>在情境中识别、组织、使用和调整知识的表现</h3><p>没有提醒时能否想到限制？变形之后还能否使用？</p></article>
+    </div>
+    <div class="dimension-bank" data-dimension-bank>
+      <header><span class="label">五个候选研究视角</span><h3>同一道题，可以从五个角度看</h3><p>同一个字母，不同版本问的并不是同一个问题。点选一个视角，看看它的边界。</p></header>
+      <div class="dim-tabs" role="tablist" aria-label="五维候选研究视角">
+        <button type="button" role="tab" id="dimTab-k" aria-selected="true" aria-controls="dimPanel" data-dim="K" tabindex="0"><b>K</b><span>知识识别</span></button>
+        <button type="button" role="tab" id="dimTab-a" aria-selected="false" aria-controls="dimPanel" data-dim="A" tabindex="-1"><b>A</b><span>实际发挥</span></button>
+        <button type="button" role="tab" id="dimTab-t" aria-selected="false" aria-controls="dimPanel" data-dim="T" tabindex="-1"><b>T</b><span>迁移重组</span></button>
+        <button type="button" role="tab" id="dimTab-q" aria-selected="false" aria-controls="dimPanel" data-dim="Q" tabindex="-1"><b>Q</b><span>元认知</span></button>
+        <button type="button" role="tab" id="dimTab-s" aria-selected="false" aria-controls="dimPanel" data-dim="S" tabindex="-1"><b>S</b><span>稳定性</span></button>
+      </div>
+      <div class="dim-panel" id="dimPanel" role="tabpanel" aria-labelledby="dimTab-k">
+        <span class="dim-code" data-dim-code>K</span>
+        <div>
+          <h4 data-dim-name>知识识别</h4>
+          <p class="dim-question" data-dim-question>能意识到这里该用什么吗？</p>
+          <p class="dim-read" data-dim-read>能认出情境、提取完整方法；不是只说出方法名称，也不等于一次正确率。</p>
+          <p class="dim-boundary"><span>待解决的边界</span><em data-dim-boundary>旧稿中的查漏状态、历史加权正确率，不等于同一件事。</em></p>
+        </div>
+      </div>
+      <p class="dim-note">单题的 K/T/S 现象分类不等于测得三种个人属性。同一份证据至少容许三类解释竞争：简单历史表现已经够用；五个视角各有额外信息；部分视角有层次或受情境调节。<strong>无法区分时，允许合并、暂缓或放弃部分假设。</strong></p>
+    </div>
+    <div class="room-exhibit">
+      <header class="exhibit-head">
+        <div><span class="label">互动 03</span><h3>A/U 能力前沿沙盘</h3><p>拖动 P、E 与 α<sub>λ</sub>，记下一次作答。看看“提高前沿”和“改善发挥”为什么不是一回事。</p></div>
+        <span class="exhibit-tip">可操作理论模型</span>
+      </header>
+      <div class="au-lab" data-au-lab>
+        <div class="au-visual">
+          <span class="demo-badge">演示刻度 · 0–100 · 非测量结果</span>
+          <div class="au-gauge-wrap">
+            <svg class="au-gauge" viewBox="0 0 320 320" role="img" aria-label="A 与 U 的圆环示意">
+              <circle class="au-track au-track-u" cx="160" cy="160" r="132"></circle>
+              <circle class="au-track au-track-a" cx="160" cy="160" r="104"></circle>
+              <circle class="au-ring au-ring-u" data-au-ring-u cx="160" cy="160" r="132" pathLength="100" transform="rotate(-90 160 160)"></circle>
+              <circle class="au-ring au-ring-a" data-au-ring-a cx="160" cy="160" r="104" pathLength="100" transform="rotate(-90 160 160)"></circle>
+            </svg>
+            <div class="au-center">
+              <span class="au-gap-label">发挥余量 <b data-au-gap>18.0</b></span>
+              <strong><small>A</small><span data-au-a-display>54.0</span></strong>
+              <strong><small>U</small><span data-au-u-display>72.0</span></strong>
+            </div>
+          </div>
+          <div class="au-legend"><span><i class="leg-a"></i>A · 典型实际发挥</span><span><i class="leg-u"></i>U · 前沿候选估计</span></div>
+        </div>
+        <div class="au-controls">
+          <label class="range-field" for="auP"><span>当前过程分 <b>P</b></span><output data-au-p-out>68</output><input id="auP" data-au-p type="range" min="0" max="100" step="1" value="68"></label>
+          <label class="range-field" for="auE"><span>期望过程分 <b>E</b></span><output data-au-e-out>60</output><input id="auE" data-au-e type="range" min="0" max="100" step="1" value="60"></label>
+          <label class="range-field" for="auAlpha"><span>学习率 <b>α<sub>λ</sub></b></span><output data-au-alpha-out>0.35</output><input id="auAlpha" data-au-alpha type="range" min="0.1" max="0.8" step="0.05" value="0.35"></label>
+          <label class="au-check"><input type="checkbox" data-au-eligible><span><b>这次满足了“拓展前沿”的难度与表现条件</b><small>只作开关示意；演示 β=0.50，原稿中的条件与参数更复杂。</small></span></label>
+          <p class="au-formula" data-au-formula aria-live="polite"></p>
+          <p class="au-result" data-au-result aria-live="polite">拖动参数，再记下这一次。</p>
+          <div class="au-actions"><button type="button" class="btn btn-solid" data-au-commit>记下这一次</button><button type="button" class="btn btn-quiet" data-au-reset>重置</button></div>
+          <ol class="au-log" data-au-log aria-live="polite"></ol>
+        </div>
+      </div>
+      <p class="au-warning">U 是 A/U 模型的辅助估计量，不是第六维。A ≤ U 是设计约束，不能拿来证明估计有效。历史最高分、真实能力上限和未来潜力，也不能互换。</p>
+    </div>
+    <div class="room-pair">
+      <article class="paper-note"><span class="label">篮球类比</span><p>曾在合适条件下投进高难度球，比赛中通常只能完成中等难度投篮。继续挑战更难动作与改善现有动作的发挥，可能需要不同练习。</p></article>
+      <article class="boundary-note"><span class="label">研究记录</span><p>原稿报告了 1 名学生、1 个单元、17 道解答题的回放；参数、跨单元适用性与长期表现尚待校准。这能检查公式怎样响应不同作答，尚不能说明它估准了人的能力。</p></article>
+    </div>
+    <div class="room-output"><span class="label">再想一想</span><p>对同一表现提出可比较的解释，并列出能区分它们的任务。暂不输出个人五维评分。</p></div>
+    <div class="ext-slot" data-extension-slot="m3"></div>
+  </template>
+
+  <template id="tpl-m4">
+    <div class="room-hero" data-chapter="问题定位">
+      <p class="overline"><span class="index-tag">04</span>认识个体 · 房间 04</p>
+      <p class="room-lead">错了四道题，真要复习四章吗？先把每道题出错前的那一步放在一起看看。再找一道你做对的题，试试刚才的解释还站不站得住。</p>
+      <p class="room-lead">四道错题，散落在四章。先别急着归成四个复习方向。把<strong>过程并排</strong>，一条更集中的线索才可能出现——但它仍然只是疑点。</p>
+    </div>
+    <div class="room-exhibit">
+      <header class="exhibit-head">
+        <div><span class="label">互动 04</span><h3>把四道错题放在一起看</h3><p>点选四条错题线索，看看它们能否拼出一个更具体的问题。再放进一条反例。</p></div>
+        <span class="exhibit-tip">点击并置</span>
+      </header>
+      <div class="parallel-lab" data-parallel-lab data-count="0">
+        <div class="case-deck">
+          <button type="button" class="case-card" data-case="fraction" aria-pressed="false"><span>分式方程</span><p>没有排除无效根。</p><small>点此并置</small></button>
+          <button type="button" class="case-card" data-case="log" aria-pressed="false"><span>对数函数</span><p>没有检查真数范围。</p><small>点此并置</small></button>
+          <button type="button" class="case-card" data-case="word" aria-pressed="false"><span>应用题</span><p>保留了没有实际意义的负数。</p><small>点此并置</small></button>
+          <button type="button" class="case-card" data-case="param" aria-pressed="false"><span>参数题</span><p>忘记了前面给出的取值限制。</p><small>点此并置</small></button>
+          <div class="convergence" data-convergence aria-live="polite">
+            <span class="convergence-label">并置后 · 仍只是疑点</span>
+            <p class="convergence-count"><span data-conv-count>0</span> / 4 条线索</p>
+            <h3 data-conv-title>四道错题，散落在四章。</h3>
+            <p data-conv-copy>选入同一条思路的片段。相似的结果，不等于共同的原因。</p>
+            <button type="button" class="counter-toggle" data-counter-toggle aria-pressed="false" hidden>放进一条反例</button>
+          </div>
+          <div class="counterexample" data-counterexample hidden>反例：某题在变形时已经限定了分母不为 0，原推导本身保证了这一点，没有再次写“验根”，答案仍正确。<small>它可能根本不需要额外检查，也可能说明已把检查内化。无论哪种，解释都必须更精确。</small></div>
+        </div>
+        <div class="parallel-questions">
+          <span class="label">继续追问，而不是钉死原因</span>
+          <div class="unknown-grid">
+            <span>知道这些限制吗？</span><span>明确要求检查时能完成吗？</span>
+            <span>不提示时会主动想到吗？</span><span>只在复杂组合中遗漏吗？</span>
+            <span>哪些情况下独立做到了？</span><span>有没有其实不必另查的题？</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="three-layers">
+      <article><span class="layer-no">现象</span><h4>错误现象</h4><p>最终结果中出现不合要求的值。</p><small>能说到哪里：核实原题和结果。</small></article>
+      <article><span class="layer-no">直接</span><h4>直接原因</h4><p>推导接受了不满足原限制的候选值。</p><small>沿学生自己的路径，找出最早能确认的缺口。</small></article>
+      <article><span class="layer-no">根源</span><h4>思维根源</h4><p>为什么组织推理时没有继续使用限制？</p><small>需要可比任务、成功反例，有时还需本人自述；允许暂时未知。</small></article>
+    </div>
+    <div class="room-pair">
+      <article class="paper-note"><span class="label">由单题走向共性</span><p>定位现象 → 跨题、跨章、跨时间检索 → 核查每一次是否真的需要这一步 → 分列完成、遗漏与未知 → 比较候选解释 → 用能区分解释的任务再查一次。</p></article>
+      <article class="boundary-note"><span class="label">本室边界</span><p>AI 可以帮忙调取几个月前的记录，但不能凭相似的文字自动认定共同根源。一个具体到能被新证据推翻的问题，才算本室的产出。</p></article>
+    </div>
+    <div class="room-output"><span class="label">再想一想</span><p>一个具体到可以被新证据推翻的问题。例如：“给出所有候选根时能筛选，但在陌生情境下较少主动筛选。”</p></div>
+    <div class="ext-slot" data-extension-slot="m4"></div>
+  </template>
+
+  <template id="tpl-m5">
+    <div class="room-hero" data-chapter="定点突破与时间优化">
+      <p class="overline"><span class="index-tag">05</span>改善学习 · 房间 05</p>
+      <h2 class="room-title">定点突破与时间优化</h2>
+      <p class="room-lead">你最怕竞赛压轴题，可明天考的是基础知识。今晚只剩一小时，你还会先啃最难的题吗？换个目标，看看自己的选择会不会变。</p>
+    </div>
+    <div class="room-exhibit">
+      <header class="exhibit-head">
+        <div><span class="label">互动 05</span><h3>一小时 · 三选一</h3><p>选定此刻更重要的目标，再比较“预期有效成长 ÷ 预期投入成本”。所有数值仅用于演示。</p></div>
+        <span class="exhibit-tip">切换目标，看排序改变</span>
+      </header>
+      <div class="hour-lab" data-hour-lab>
+        <div class="hour-goals">
+          <span class="label">此刻，我更想要</span>
+          <div class="hour-goal-btns" role="group" aria-label="选择此刻更重要的目标">
+            <button type="button" class="is-active" data-goal="competition" aria-pressed="true">竞赛冲刺<small>拓展能力前沿</small></button>
+            <button type="button" data-goal="stability" aria-pressed="false">单元稳分<small>把已有能力发挥出来</small></button>
+            <button type="button" data-goal="transfer" aria-pressed="false">跨章迁移<small>换情境，仍能派上用场</small></button>
+          </div>
+          <p class="hour-goal-note" data-goal-note></p>
+        </div>
+        <div class="hour-options" data-hour-options aria-live="polite"></div>
+        <div class="hour-bottom">
+          <div class="hour-insight" data-hour-insight aria-live="polite"></div>
+          <div class="hour-info-card"><span>如果证据不足</span><strong>先花 10 分钟，区分两种解释。</strong><p>证据不足时，下一步也可以是先买回信息，再决定把一小时投给谁。</p></div>
+        </div>
+        <p class="hour-disclaimer">事前优先价值 = 预期有效成长 ÷ 预期投入成本。现阶段没有定好的权重或可直接执行的排序公式；目标、证据、意愿与不确定性，都要摆上桌。</p>
+      </div>
+    </div>
+    <details class="difficulty-table">
+      <summary><span>同样不会做，下一步为什么可能不同？</span><small>查看六类候选方向</small></summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>待区分的困难</th><th>若得到支持，可比较的练习方向</th></tr></thead>
+          <tbody>
+            <tr><td>缺少必要知识</td><td>补充概念，检查能否独立复述和使用。</td></tr>
+            <tr><td>会用但认不出情境</td><td>对照“应使用”和“不应使用”的题，练习判断依据。</td></tr>
+            <tr><td>认得方法但执行受阻</td><td>只练卡住的那一步，再回到完整任务。</td></tr>
+            <tr><td>单项会做但组合困难</td><td>由熟悉组合过渡到新结构，观察能否重新组织。</td></tr>
+            <tr><td>偶尔能做到但表现波动</td><td>先分清任务条件，再决定是否练习稳定执行。</td></tr>
+            <tr><td>能解决却难以自行发现漏洞</td><td>对照成功与遗漏过程，由学生提出检查方法。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">这些是供比较的干预假设。表中的对应关系没有经过有效性验证，不能据此自动开出训练方案。</p>
+    </details>
+    <div class="decision-note">
+      <div><span class="label">从学习计划到学习决策</span><h3>系统把候选、成本、证据和不确定性讲清楚；学生保留接受、拒绝或修改的权利。</h3></div>
+      <div class="decision-forks">
+        <span class="fork-bad"><i>×</i>系统替我指定下一步</span>
+        <span class="fork-good"><i>✓</i>我有依据地选择下一步</span>
+      </div>
+    </div>
+    <div class="room-output"><span class="label">再想一想</span><p>一项由本人选择的行动、一个可比较的替代方案，以及何时检查、什么情况下改变选择的约定。</p></div>
+    <div class="ext-slot" data-extension-slot="m5"></div>
+  </template>
+
+  <template id="tpl-m6">
+    <div class="room-hero" data-chapter="自主成长">
+      <p class="overline"><span class="index-tag">06</span>改善学习 · 房间 06</p>
+      <h2 class="room-title">自主成长</h2>
+      <p class="room-lead">第一天，AI 提醒你检查分母。第二天，它只问了一句“还有什么要检查？”到了周五，屏幕关着。你会在什么时候停下来，再看一眼题目？</p>
+    </div>
+    <div class="room-exhibit">
+      <header class="exhibit-head">
+        <div><span class="label">互动 06</span><h3>逐步减少提示</h3><p>拖动滑块或点选阶段，看看当 AI 逐步后退，学生逐渐接手什么。</p></div>
+        <span class="exhibit-tip">拖动尝试</span>
+      </header>
+      <div class="wean-lab" data-wean-lab>
+        <div class="wean-head">
+          <span class="wean-stage-no" data-wean-stage>1.0</span>
+          <div><strong data-wean-title>指出具体位置、现象及候选分类</strong><p data-wean-caption>AI 站在旁边，先把材料指给人看。</p></div>
+        </div>
+        <div class="wean-controls">
+          <div class="wean-slider-wrap">
+            <div class="wean-bar" aria-hidden="true"><i data-support-fill></i></div>
+            <input class="wean-range" data-wean-range type="range" min="0" max="5" step="1" value="0" aria-label="AI 支持的撤除阶段">
+          </div>
+          <div class="wean-ticks" data-wean-ticks role="group" aria-label="选择撤除阶段">
+            <button type="button" data-wean-step="0" aria-pressed="true">1.0</button>
+            <button type="button" data-wean-step="1" aria-pressed="false">1.1</button>
+            <button type="button" data-wean-step="2" aria-pressed="false">1.2</button>
+            <button type="button" data-wean-step="3" aria-pressed="false">1.3</button>
+            <button type="button" data-wean-step="4" aria-pressed="false">2.0</button>
+            <button type="button" data-wean-step="5" aria-pressed="false">成熟</button>
+          </div>
+          <div class="wean-scale-captions" aria-hidden="true"><span>AI 多做一些</span><span>自己多承担一些</span></div>
+        </div>
+        <div class="wean-columns">
+          <article class="wean-ai"><span class="label">AI 提供</span><p data-wean-ai>指出具体位置、现象及候选分类。</p></article>
+          <article class="wean-student"><span class="label">学生逐渐承担</span><p data-wean-student>核对证据，判断是否认同。</p></article>
+        </div>
+        <p class="wean-caveat">阶段文字来自原稿；“支持强度”和过渡只是交互示意，不代表已经验证的撤除节奏。</p>
+      </div>
+    </div>
+    <div class="wean-gates" data-gates>
+      <span class="label">不把“一次避开”当作独立</span>
+      <div class="gate-row" role="group" aria-label="四个观察条件">
+        <button type="button" class="is-active" data-gate="assist" aria-pressed="true"><b>辅助时</b><small>AI 在场时做到</small></button>
+        <i aria-hidden="true">→</i>
+        <button type="button" data-gate="recent" aria-pressed="false"><b>近期无辅助</b><small>刚刚撤去提示</small></button>
+        <i aria-hidden="true">→</i>
+        <button type="button" data-gate="delayed" aria-pressed="false"><b>延迟无辅助</b><small>间隔一段时间后</small></button>
+        <i aria-hidden="true">→</i>
+        <button type="button" data-gate="novel" aria-pressed="false"><b>陌生任务</b><small>换新题、新情境</small></button>
+      </div>
+      <p class="gate-result" data-gate-result aria-live="polite">AI 在场时完成，只说明这一次有支持。不能据此认定已经独立。</p>
+      <p class="fine">旧稿曾把第二次避开同类缺失作为撤一层的线索。后续复盘提醒：也可能只是刚记住了提示，或者题更简单。把四类条件分开看，并比较总用时。</p>
+    </div>
+    <div class="room-pair">
+      <article class="paper-note"><span class="label">仍属于学习者</span><p>判断什么重要、选择目标、决定行动、反驳 AI、评价结果。成熟的学习者依然可以使用工具，也知道何时不采纳它。</p></article>
+      <article class="boundary-note"><span class="label">本室边界</span><p>撤除的是代做和强提示。撤除的节奏与成效仍待检验。研究伙伴的意见，也不自动变成学习数据或 Q 的测量记录。</p></article>
+    </div>
+    <div class="room-output"><span class="label">再想一想</span><p>可核查的自主行动：例如在新题里自己发现疑点，解释依据，选择并修正下一步。</p></div>
+    <div class="ext-slot" data-extension-slot="m6"></div>
+  </template>
+
+  <!-- 展厅浮层 -->
+  <div class="room-layer" id="roomLayer" hidden aria-hidden="true">
+    <div class="room-scrim" data-close-room></div>
+    <article class="room-panel" id="roomPanel" role="dialog" aria-modal="true" aria-labelledby="roomTitle" tabindex="-1">
+      <header class="room-bar">
+        <button type="button" class="room-back" data-close-room><span aria-hidden="true">←</span> 返回理论全景</button>
+        <div class="room-crumb"><span data-room-crumb-no>01</span> / 06 <i></i><span data-room-crumb-name>学习结构</span></div>
+        <button type="button" class="room-close" data-close-room aria-label="关闭展厅">×</button>
+      </header>
+      <div class="room-scroll" id="roomScroll">
+        <div class="room-inner" id="roomInner"></div>
+      </div>
+      <footer class="room-foot">
+        <button type="button" class="room-prev" id="roomPrev"><span aria-hidden="true">←</span> 上一室</button>
+        <span class="v5-room-help"><button type="button" data-v5-question>问 AI 助理 · 质疑本节</button></span>
+        <button type="button" class="room-next" id="roomNext">下一室 <span aria-hidden="true">→</span></button>
+      </footer>
+    </article>
+  </div>
+
+  <!-- 选区气泡 -->
+  <div class="selection-cue" id="selectionCue" hidden>
+    <button type="button" id="selectionCueBtn"><span>问 AI 助理</span></button>
+    <button type="button" data-v5-mode="0">解释</button><button type="button" data-v5-mode="1">举例</button><button type="button" data-v5-mode="2">质疑</button>
+  </div>
+
+  <!-- 研究伙伴浮层 -->
+  <div class="partner-layer" id="partnerLayer" hidden aria-hidden="true">
+    <div class="partner-scrim" data-close-partner></div>
+    <aside class="partner-panel" id="partnerPanel" role="dialog" aria-modal="true" aria-labelledby="partnerTitle" tabindex="-1">
+      <header class="partner-head">
+        <div>
+          <p class="overline">AI 助理 · 本地研读</p>
+          <h2 id="partnerTitle">一起读这一段</h2>
+        </div>
+        <button type="button" class="partner-close" id="partnerClose" aria-label="关闭研究伙伴">×</button>
+      </header>
+      <div class="partner-modebar">
+        <button type="button" id="partnerReadTab" class="is-active" aria-pressed="true">研读选段</button>
+        <button type="button" id="partnerNotesTab" aria-pressed="false">我的质疑 <span id="notesCount">0</span></button>
+        <span class="offline-badge"><i></i>无在线模型</span>
+      </div>
+      <div class="partner-scroll" id="partnerScroll">
+        <div class="partner-read" id="partnerRead">
+          <div class="partner-empty" id="partnerEmpty">
+            <span class="empty-glyph" aria-hidden="true">“ ”</span>
+            <h3>选中你想问的一句话</h3>
+            <p>在正文或六间展厅里拖选一小段文字，会浮出“问 AI 助理”。也可以先选中文字，再点右上角的“AI 助理”。</p>
+            <ul>
+              <li><b>保留上下文</b><span>原文出处、前后文和选中的句子一起留下。</span></li>
+              <li><b>本地解释</b><span>从随页面打包的理论词条和字面规则里查找，不生成新观点。</span></li>
+              <li><b>留下质疑</b><span>把它写下来，只存这台设备的浏览器。</span></li>
+            </ul>
+          </div>
+          <div class="partner-reading" id="partnerReading" hidden>
+            <div class="offline-note"><i></i>这一段由本地词条与字面规则回应；不调用在线模型。</div>
+            <section class="partner-section">
+              <div class="partner-sec-head"><span>你选的原文</span><span id="partnerLength"></span></div>
+              <blockquote class="partner-quote" id="partnerQuote"></blockquote>
+              <p class="partner-where" id="partnerWhere"></p>
+              <div class="partner-context-wrap">
+                <span class="small-label">原文上下文</span>
+                <p class="partner-context" id="partnerContext"></p>
+              </div>
+            </section>
+            <section class="partner-section">
+              <div class="partner-sec-head"><span>相关概念</span><span class="local-tag">词条 + 规则</span></div>
+              <div class="glossary-cards" id="partnerGlossary"></div>
+              <div class="reading-hint">
+                <span class="small-label">字面提示</span>
+                <p id="partnerHint"></p>
+              </div>
+            </section>
+            <section class="partner-section">
+              <div class="partner-sec-head"><span>你有不同的看法吗？</span><span class="local-tag">只在本机</span></div>
+              <div class="prompt-chips" id="partnerPrompts"></div>
+              <label class="sr-only" for="partnerDoubt">写下你的质疑</label>
+              <textarea id="partnerDoubt" rows="4" placeholder="写下你的同意、反驳，或还缺的那条证据……"></textarea>
+              <details id="v5-preview"><summary>预览我的意见</summary><p></p><button type="button" class="v5-link">返回修改</button>　<button type="button" class="v5-link">取消草稿</button></details>
+              <div class="partner-save-row">
+                <button type="button" class="btn btn-solid" id="saveDoubt">保存在本机</button>
+                <span id="saveState" aria-live="polite"></span>
+              </div>
+              <p class="partner-privacy">不发送到任何服务器；换浏览器或清除站点数据后不会保留。</p>
+            </section>
+          </div>
+        </div>
+        <div class="partner-notes" id="partnerNotes" hidden>
+          <div class="notes-head">
+            <p>你留下的质疑，不会离开这台设备。</p>
+            <div class="notes-actions"><button type="button" id="exportNotes">导出 JSON</button><button type="button" id="clearNotes">清空本机质疑</button></div>
+          </div>
+          <div id="notesList" class="notes-list"></div>
+        </div>
+      </div>
+      <footer class="partner-foot">
+        <span>本地模式 · 不联网 · 不调用在线模型</span>
+        <button type="button" id="partnerCloseFoot">回到正文</button>
+      </footer>
+    </aside>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">这座展馆的可操作展厅与选文研究伙伴需要 JavaScript 才能运行。请在浏览器中启用 JavaScript 后重新打开；所有脚本和内容都随本文件夹提供，不需要联网。</div>
+  </noscript>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="extensions/book.js"></script>
+  <script src="extensions/manifest.js"></script>
+<!-- scripts -->
+</body></html>
